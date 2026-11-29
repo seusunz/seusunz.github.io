@@ -5,7 +5,7 @@
     <meta name="viewport" content="initial-scale=1.0, width=device-width" />
     <title>
       
-        生活 | 九天之遥
+        AI Infra | 九天之遥
       
     </title>
     <meta name="description" content="聚焦视频编码与数据压缩硬件架构，以及与 AI Infra 相关的系统思考与工程实践。" />
@@ -149,34 +149,34 @@
     </div>
     <div class="body">
       
-  <div class="tag-page-title">#生活</div>
+  <div class="tag-page-title">#AI Infra</div>
   <div class="post-list">
     
   
   <div class="post-card">
     <div class="post__head">
       <div class="post-meta">
-        <span class="post-date">2026-11-26</span>
+        <span class="post-date">2025-08-06</span>
         
       </div>
-      <a href="/2026/11/26/%E7%AB%99%E5%9C%A830%E5%B2%81%EF%BC%8C%E6%80%9D%E8%80%83AI%E6%97%B6%E4%BB%A3%E4%B8%AD%E7%9A%84%E6%88%91/" class="post-title hover-line">站在30岁的时候，思考AI时代中的我</a>
+      <a href="/2025/08/06/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8E%9F%E7%90%86%EF%BC%9A%E4%BB%8EToken%E5%88%B0GPU%E9%9B%86%E7%BE%A4/" class="post-title hover-line">大语言模型原理：从 Token、Self-Attention 到 GPU 集群</a>
     </div>
     <div class="post__body">
       
-        <a href="/2026/11/26/%E7%AB%99%E5%9C%A830%E5%B2%81%EF%BC%8C%E6%80%9D%E8%80%83AI%E6%97%B6%E4%BB%A3%E4%B8%AD%E7%9A%84%E6%88%91/"
+        <a href="/2025/08/06/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8E%9F%E7%90%86%EF%BC%9A%E4%BB%8EToken%E5%88%B0GPU%E9%9B%86%E7%BE%A4/"
            class="post-cover"
-           style="background-image: url(/images/image/bing_09.jpg)"></a>
+           style="background-image: url(/images/posts/llm-principle/cover.svg)"></a>
       
-      <div class="post-excerpt"></div>
+      <div class="post-excerpt">从单层神经元讲到 GPU 集群：用 13 张架构图串起 token 表示、预训练闭环、Transformer 自注意力、反向传播链式法则，以及 DP/PP/TP/ZeRO 等并行训练技术。适合希望把「算法原理」和「硬件系统」放在同一张图里理解的读者。</div>
     </div>
     <div class="post__foot">
       <div class="post-tags">
   
-  <a href="/tags/%E7%94%9F%E6%B4%BB/" class="post-tag">#生活</a><a href="/tags/%E4%B8%89%E5%8D%81%E5%B2%81/" class="post-tag">#三十岁</a><a href="/tags/AI/" class="post-tag">#AI</a><a href="/tags/%E9%9A%8F%E7%AC%94/" class="post-tag">#随笔</a>
+  <a href="/tags/LLM/" class="post-tag">#LLM</a><a href="/tags/Transformer/" class="post-tag">#Transformer</a><a href="/tags/Self-Attention/" class="post-tag">#Self-Attention</a><a href="/tags/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" class="post-tag">#反向传播</a><a href="/tags/AI-Infra/" class="post-tag">#AI Infra</a><a href="/tags/GPU-%E9%9B%86%E7%BE%A4/" class="post-tag">#GPU 集群</a>
 
 
 </div>
-      <a href="/2026/11/26/%E7%AB%99%E5%9C%A830%E5%B2%81%EF%BC%8C%E6%80%9D%E8%80%83AI%E6%97%B6%E4%BB%A3%E4%B8%AD%E7%9A%84%E6%88%91/" class="post-more text-link">继续阅读</a>
+      <a href="/2025/08/06/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8E%9F%E7%90%86%EF%BC%9A%E4%BB%8EToken%E5%88%B0GPU%E9%9B%86%E7%BE%A4/" class="post-more text-link">继续阅读</a>
     </div>
   </div>
 
@@ -269,178 +269,7 @@
     
     
     
-  <!-- hexo injector body_end start --><style data-pjax-keep>
-  #pjax-progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:2000;
-    background:#e74c3c;opacity:0;transition:width .25s ease,opacity .3s ease;}
-</style>
-<div id="pjax-progress" data-pjax-keep></div>
-<script data-pjax-keep>
-(function () {
-  if (window.__pjaxReady) return;
-  window.__pjaxReady = true;
-  window.__pjaxCleanups = window.__pjaxCleanups || [];
-  var navigating = false;
-  var loadedSrc = Object.create(null);
-  function progress(on) {
-    var bar = document.getElementById("pjax-progress");
-    if (!bar) return;
-    if (on) {
-      bar.style.opacity = "1"; bar.style.width = "35%";
-    } else {
-      bar.style.width = "100%";
-      setTimeout(function () {
-        bar.style.opacity = "0";
-        setTimeout(function () { bar.style.width = "0"; }, 300);
-      }, 200);
-    }
-  }
-  function targetOf(a, e) {
-    if (!a || e.defaultPrevented || e.button !== 0) return null;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
-    if (a.hasAttribute("download") || a.hasAttribute("data-pjax-no")) return null;
-    if (a.getAttribute("target") === "_blank" || (a.rel || "").indexOf("external") >= 0) return null;
-    var href = a.getAttribute("href");
-    if (!href || href.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(href)) return null;
-    var u;
-    try { u = new URL(a.href, location.href); } catch (err) { return null; }
-    if (u.origin !== location.origin) return null;
-    if (u.pathname === location.pathname && u.search === location.search) return null;
-    return u;
-  }
-  function syncHead(doc) {
-    document.title = doc.title;
-    ["description", "keywords"].forEach(function (name) {
-      var cur = document.querySelector("meta[name=\"" + name + "\"]");
-      var next = doc.querySelector("meta[name=\"" + name + "\"]");
-      if (cur && next) cur.setAttribute("content", next.getAttribute("content") || "");
-      else if (cur && !next) cur.parentNode.removeChild(cur);
-      else if (!cur && next) document.head.appendChild(next.cloneNode(true));
-    });
-    var selector = "link[rel=stylesheet], style";
-    var nextNodes = Array.prototype.slice.call(doc.head.querySelectorAll(selector));
-    var nextHtml = nextNodes.map(function (n) { return n.outerHTML; });
-    Array.prototype.slice.call(document.head.querySelectorAll(selector)).forEach(function (n) {
-      if (nextHtml.indexOf(n.outerHTML) === -1 && n.parentNode) n.parentNode.removeChild(n);
-    });
-    var curHtml = Array.prototype.map.call(document.head.querySelectorAll(selector), function (n) {
-      return n.outerHTML;
-    });
-    nextNodes.forEach(function (n) {
-      if (curHtml.indexOf(n.outerHTML) === -1) document.head.appendChild(n.cloneNode(true));
-    });
-  }
-  function collectScripts(root) {
-    var out = [];
-    Array.prototype.forEach.call(root.querySelectorAll("script"), function (s) {
-      if (s.hasAttribute("data-pjax-keep")) return;
-      var attrs = {};
-      Array.prototype.forEach.call(s.attributes, function (a) { attrs[a.name] = a.value; });
-      var raw = s.getAttribute("src");
-      var src = raw ? new URL(raw, location.href).href : null;
-      out.push({ src: src, text: s.textContent, attrs: attrs });
-    });
-    return out;
-  }
-  function swapBody(doc) {
-    var cleanups = window.__pjaxCleanups || [];
-    cleanups.forEach(function (fn) { try { fn(); } catch (e) {} });
-    window.__pjaxCleanups = [];
-    var keepers = Array.prototype.slice.call(document.body.querySelectorAll("[data-pjax-keep]"));
-    var scripts = collectScripts(doc.body);
-    document.body.innerHTML = "";
-    keepers.forEach(function (n) { document.body.appendChild(n); });
-    return scripts;
-  }
-  function skipExternal(src) {
-    if (/\/js\/search\.js($|\?)/.test(src)) return true;
-    if (/mathjax/i.test(src) && window.MathJax && window.MathJax.typesetPromise) return true;
-    if (/es6\.js/i.test(src) && window.MathJax) return true;
-    if (/mermaid/i.test(src) && window.mermaid &&
-        (window.mermaid.run || window.mermaid.init)) return true;
-    if (/gitalk/i.test(src) && window.Gitalk) return true;
-    if (/tagcanvas/i.test(src) && window.TagCanvas) return true;
-    return false;
-  }
-  function loadExternal(src, attrs) {
-    if (loadedSrc[src]) return Promise.resolve();
-    return new Promise(function (resolve) {
-      var s = document.createElement("script");
-      s.async = false;
-      Object.keys(attrs).forEach(function (k) {
-        if (k !== "src" && k !== "async" && k !== "defer") s.setAttribute(k, attrs[k]);
-      });
-      s.src = src;
-      s.onload = s.onerror = function () { loadedSrc[src] = true; resolve(); };
-      document.body.appendChild(s);
-    });
-  }
-  function execInline(text, attrs) {
-    var s = document.createElement("script");
-    Object.keys(attrs).forEach(function (k) {
-      if (k !== "src" && k !== "async" && k !== "defer") s.setAttribute(k, attrs[k]);
-    });
-    s.textContent = text;
-    document.body.appendChild(s);
-  }
-  function runScripts(scripts) {
-    var chain = Promise.resolve();
-    scripts.forEach(function (item) {
-      chain = chain.then(function () {
-        if (item.src) {
-          if (skipExternal(item.src)) return;
-          return loadExternal(item.src, item.attrs);
-        }
-        execInline(item.text, item.attrs);
-      });
-    });
-    return chain.then(function () {
-      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
-      if (window.mermaid) {
-        if (typeof window.mermaid.run === "function") window.mermaid.run();
-        else if (typeof window.mermaid.init === "function") window.mermaid.init();
-      }
-    });
-  }
-  function render(html, url, push) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
-    if (!doc.body) { location.href = url.href; return; }
-    var scripts = swapBody(doc);
-    syncHead(doc);
-    if (push) history.pushState({ pjax: true }, "", url.href);
-    window.scrollTo(0, 0);
-    if (url.hash) {
-      var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (target) target.scrollIntoView();
-    }
-    progress(false);
-    runScripts(scripts);
-  }
-  function navigate(url, push) {
-    if (navigating) return;
-    navigating = true;
-    progress(true);
-    fetch(url.href, { headers: { "X-Requested-With": "pjax" } })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.status);
-        return res.text();
-      })
-      .then(function (html) { render(html, url, push); })
-      .catch(function () { progress(false); location.href = url.href; })
-      .then(function () { navigating = false; });
-  }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a") : null;
-    var url = targetOf(a, e);
-    if (!url) return;
-    e.preventDefault();
-    navigate(url, true);
-  });
-  window.addEventListener("popstate", function () {
-    navigate(new URL(location.href), false);
-  });
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-})();
-</script><link rel="stylesheet" data-pjax-keep href="/vendor/aplayer/APlayer.min.css">
+  <!-- hexo injector body_end start --><link rel="stylesheet" data-pjax-keep href="/vendor/aplayer/APlayer.min.css">
 <div id="blog-music-player" data-pjax-keep></div>
 <style data-pjax-keep>
   .aplayer.aplayer-fixed{z-index:1000;}
@@ -548,5 +377,181 @@ window.addEventListener("DOMContentLoaded", function () {
     if (ap.audio.readyState >= 1) restorePosition();
   }
 });
+</script><style data-pjax-keep>
+  #pjax-progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:2000;
+    background:#e74c3c;opacity:0;transition:width .25s ease,opacity .3s ease;}
+</style>
+<div id="pjax-progress" data-pjax-keep></div>
+<script data-pjax-keep>
+(function () {
+  if (window.__pjaxReady) return;
+  window.__pjaxReady = true;
+  window.__pjaxCleanups = window.__pjaxCleanups || [];
+  var navigating = false;
+  var loadedSrc = Object.create(null);
+  function progress(on) {
+    var bar = document.getElementById("pjax-progress");
+    if (!bar) return;
+    if (on) {
+      bar.style.opacity = "1"; bar.style.width = "35%";
+    } else {
+      bar.style.width = "100%";
+      setTimeout(function () {
+        bar.style.opacity = "0";
+        setTimeout(function () { bar.style.width = "0"; }, 300);
+      }, 200);
+    }
+  }
+  function targetOf(a, e) {
+    if (!a || e.defaultPrevented || e.button !== 0) return null;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if (a.hasAttribute("download") || a.hasAttribute("data-pjax-no")) return null;
+    if (a.getAttribute("target") === "_blank" || (a.rel || "").indexOf("external") >= 0) return null;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(href)) return null;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return null; }
+    if (u.origin !== location.origin) return null;
+    if (u.pathname === location.pathname && u.search === location.search) return null;
+    return u;
+  }
+  function syncHead(doc) {
+    document.title = doc.title;
+    ["description", "keywords"].forEach(function (name) {
+      var cur = document.querySelector("meta[name=\"" + name + "\"]");
+      var next = doc.querySelector("meta[name=\"" + name + "\"]");
+      if (cur && next) cur.setAttribute("content", next.getAttribute("content") || "");
+      else if (cur && !next) cur.parentNode.removeChild(cur);
+      else if (!cur && next) document.head.appendChild(next.cloneNode(true));
+    });
+    var selector = "link[rel=stylesheet], style";
+    var nextNodes = Array.prototype.slice.call(doc.head.querySelectorAll(selector));
+    var nextHtml = nextNodes.map(function (n) { return n.outerHTML; });
+    Array.prototype.slice.call(document.head.querySelectorAll(selector)).forEach(function (n) {
+      if (nextHtml.indexOf(n.outerHTML) === -1 && n.parentNode) n.parentNode.removeChild(n);
+    });
+    var curHtml = Array.prototype.map.call(document.head.querySelectorAll(selector), function (n) {
+      return n.outerHTML;
+    });
+    nextNodes.forEach(function (n) {
+      if (curHtml.indexOf(n.outerHTML) === -1) document.head.appendChild(n.cloneNode(true));
+    });
+  }
+  function collectScripts(root) {
+    var out = [];
+    Array.prototype.forEach.call(root.querySelectorAll("script"), function (s) {
+      if (s.hasAttribute("data-pjax-keep")) return;
+      var attrs = {};
+      Array.prototype.forEach.call(s.attributes, function (a) { attrs[a.name] = a.value; });
+      var raw = s.getAttribute("src");
+      var src = raw ? new URL(raw, location.href).href : null;
+      out.push({ src: src, text: s.textContent, attrs: attrs });
+    });
+    return out;
+  }
+  function swapBody(doc) {
+    var cleanups = window.__pjaxCleanups || [];
+    cleanups.forEach(function (fn) { try { fn(); } catch (e) {} });
+    window.__pjaxCleanups = [];
+    var keepers = Array.prototype.slice.call(document.body.querySelectorAll("[data-pjax-keep]"));
+    var scripts = collectScripts(doc.body);
+    // 写入新页面正文，再移除其中随 HTML 带进来的 keep 节点，最后把旧播放器节点原样挂回
+    document.body.innerHTML = doc.body.innerHTML;
+    document.body.className = doc.body.className;
+    Array.prototype.forEach.call(document.body.querySelectorAll("[data-pjax-keep]"), function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    keepers.forEach(function (n) { document.body.appendChild(n); });
+    return scripts;
+  }
+  function skipExternal(src) {
+    if (/\/js\/search\.js($|\?)/.test(src) && window.searchInitialize) return true;
+    if (/mathjax/i.test(src) && window.MathJax && window.MathJax.typesetPromise) return true;
+    if (/es6\.js/i.test(src) && window.MathJax) return true;
+    if (/mermaid/i.test(src) && window.mermaid &&
+        (window.mermaid.run || window.mermaid.init)) return true;
+    if (/gitalk/i.test(src) && window.Gitalk) return true;
+    if (/tagcanvas/i.test(src) && window.TagCanvas) return true;
+    return false;
+  }
+  function loadExternal(src, attrs) {
+    if (loadedSrc[src]) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.async = false;
+      Object.keys(attrs).forEach(function (k) {
+        if (k !== "src" && k !== "async" && k !== "defer") s.setAttribute(k, attrs[k]);
+      });
+      s.src = src;
+      s.onload = s.onerror = function () { loadedSrc[src] = true; resolve(); };
+      document.body.appendChild(s);
+    });
+  }
+  function execInline(text, attrs) {
+    var s = document.createElement("script");
+    Object.keys(attrs).forEach(function (k) {
+      if (k !== "src" && k !== "async" && k !== "defer") s.setAttribute(k, attrs[k]);
+    });
+    s.textContent = text;
+    document.body.appendChild(s);
+  }
+  function runScripts(scripts) {
+    var chain = Promise.resolve();
+    scripts.forEach(function (item) {
+      chain = chain.then(function () {
+        if (item.src) {
+          if (skipExternal(item.src)) return;
+          return loadExternal(item.src, item.attrs);
+        }
+        execInline(item.text, item.attrs);
+      });
+    });
+    return chain.then(function () {
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+      if (window.mermaid) {
+        if (typeof window.mermaid.run === "function") window.mermaid.run();
+        else if (typeof window.mermaid.init === "function") window.mermaid.init();
+      }
+    });
+  }
+  function render(html, url, push) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    if (!doc.body) { location.href = url.href; return; }
+    var scripts = swapBody(doc);
+    syncHead(doc);
+    if (push) history.pushState({ pjax: true }, "", url.href);
+    window.scrollTo(0, 0);
+    if (url.hash) {
+      var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (target) target.scrollIntoView();
+    }
+    progress(false);
+    runScripts(scripts);
+  }
+  function navigate(url, push) {
+    if (navigating) return;
+    navigating = true;
+    progress(true);
+    fetch(url.href, { headers: { "X-Requested-With": "pjax" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.text();
+      })
+      .then(function (html) { render(html, url, push); })
+      .catch(function () { progress(false); location.href = url.href; })
+      .then(function () { navigating = false; });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    var url = targetOf(a, e);
+    if (!url) return;
+    e.preventDefault();
+    navigate(url, true);
+  });
+  window.addEventListener("popstate", function () {
+    navigate(new URL(location.href), false);
+  });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+})();
 </script><!-- hexo injector body_end end --></body>
 </html>

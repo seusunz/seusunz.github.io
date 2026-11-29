@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1f2933"/></marker></defs>
+<rect width="920" height="360" fill="#ffffff"/>
+<text x="20" y="28" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">图 6  四种常见激活函数</text>
+<text x="20" y="48" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#52606d" text-anchor="start" font-weight="normal">激活函数引入非线性；softmax 把多分类输出变成和为 1 的概率分布</text>
+<rect x="30" y="76" width="410" height="125" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.0"/>
+<line x1="58" y1="96" x2="58" y2="175" stroke="#9aa5b1" stroke-width="1"/>
+<line x1="58" y1="175" x2="428" y2="175" stroke="#9aa5b1" stroke-width="1"/>
+<text x="42" y="96" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="bold">sigmoid</text>
+<text x="42" y="193" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#52606d" text-anchor="start" font-weight="normal">σ(z)=1/(1+e⁻ᶻ)，输出 (0,1)</text>
+<polyline points="58.0,174.52480758437576 67.1,174.39099853562644 76.2,174.2199270732279 85.3,174.00148247992956 94.4,173.7229790926915 103.5,173.3686067363882 112.6,172.9188316166537 121.7,172.34979099856682 130.8,171.63276300439276 139.9,170.73384783764547 149.0,169.61406921849172 158.1,168.23018799216322 167.2,166.53659253642965 176.3,164.48864893975005 185.4,162.0477878097487 194.5,159.18829014340307 203.6,155.90515908273034 212.7,152.2216876414529 221.8,148.19461251533167 230.9,143.91453156289165 240.0,139.5 249.1,135.08546843710835 258.2,130.80538748466833 267.3,126.7783123585471 276.4,123.09484091726965 285.5,119.81170985659693 294.6,116.9522121902513 303.7,114.51135106024995 312.8,112.46340746357035 321.9,110.76981200783678 331.0,109.38593078150828 340.1,108.26615216235454 349.2,107.36723699560723 358.3,106.65020900143318 367.4,106.0811683833463 376.5,105.63139326361183 385.6,105.2770209073085 394.7,104.99851752007044 403.8,104.78007292677212 412.9,104.60900146437355 422.0,104.47519241562422" fill="none" stroke="#2563eb" stroke-width="2"/>
+<rect x="480" y="76" width="410" height="125" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.0"/>
+<line x1="508" y1="96" x2="508" y2="175" stroke="#9aa5b1" stroke-width="1"/>
+<line x1="508" y1="175" x2="878" y2="175" stroke="#9aa5b1" stroke-width="1"/>
+<text x="492" y="96" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="bold">tanh</text>
+<text x="492" y="193" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#52606d" text-anchor="start" font-weight="normal">输出 (−1,1)，引入负值</text>
+<polyline points="508.0,166.99677675132213 517.1,166.99468591784674 526.2,166.99123898510499 535.3,166.98555668455808 544.4,166.9761901407369 553.5,166.96075271677842 562.6,166.93531536519754 571.7,166.89341605977168 580.8,166.82444375587892 589.9,166.71102022217138 599.0,166.52480758437576 608.1,166.2199270732279 617.2,165.7229790926915 626.3,164.9188316166537 635.4,163.63276300439276 644.5,161.6140692184917 653.6,158.53659253642965 662.7,154.04778780974868 671.8,147.90515908273034 680.9,140.19461251533167 690.0,131.5 699.1,122.80538748466833 708.2,115.09484091726965 717.3,108.9522121902513 726.4,104.46340746357035 735.5,101.38593078150829 744.6,99.36723699560724 753.7,98.0811683833463 762.8,97.2770209073085 771.9,96.7800729267721 781.0,96.47519241562422 790.1,96.28897977782863 799.2,96.17555624412107 808.3,96.10658394022832 817.4,96.06468463480245 826.5,96.03924728322158 835.6,96.02380985926311 844.7,96.01444331544192 853.8,96.00876101489501 862.9,96.00531408215326 872.0,96.00322324867787" fill="none" stroke="#059669" stroke-width="2"/>
+<line x1="508" y1="131.5" x2="878" y2="131.5" stroke="#9aa5b1" stroke-width="0.8"/>
+<rect x="30" y="218" width="410" height="125" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.0"/>
+<line x1="58" y1="238" x2="58" y2="317" stroke="#9aa5b1" stroke-width="1"/>
+<line x1="58" y1="317" x2="428" y2="317" stroke="#9aa5b1" stroke-width="1"/>
+<text x="42" y="238" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="bold">ReLU</text>
+<text x="42" y="335" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#52606d" text-anchor="start" font-weight="normal">max(0,z)，稀疏、缓解梯度消失</text>
+<polyline points="58,317 240.0,317 428,238" fill="none" stroke="#2563eb" stroke-width="2"/>
+<rect x="480" y="218" width="410" height="125" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.0"/>
+<line x1="508" y1="238" x2="508" y2="317" stroke="#9aa5b1" stroke-width="1"/>
+<line x1="508" y1="317" x2="878" y2="317" stroke="#9aa5b1" stroke-width="1"/>
+<text x="492" y="238" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="bold">softmax</text>
+<text x="492" y="335" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#52606d" text-anchor="start" font-weight="normal">eᶻⁱ / Σⱼeᶻʲ，多分类概率</text>
+<rect x="524" y="311.758064516129" width="42" height="5.241935483870968" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="545" y="307.758064516129" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.5" fill="#52606d" text-anchor="middle" font-weight="normal">am</text>
+<rect x="594" y="305.46774193548384" width="42" height="11.53225806451613" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="615" y="301.46774193548384" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.5" fill="#52606d" text-anchor="middle" font-weight="normal">will</text>
+<rect x="664" y="252.0" width="42" height="65.0" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="685" y="248.0" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.5" fill="#52606d" text-anchor="middle" font-weight="normal">want</text>
+<rect x="734" y="300.2258064516129" width="42" height="16.774193548387096" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="755" y="296.2258064516129" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.5" fill="#52606d" text-anchor="middle" font-weight="normal">like</text>
+<rect x="804" y="310.7096774193548" width="42" height="6.290322580645161" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="825" y="306.7096774193548" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.5" fill="#52606d" text-anchor="middle" font-weight="normal">kind</text>
+</svg>

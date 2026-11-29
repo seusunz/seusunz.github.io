@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#16283c'/><stop offset='1' stop-color='#2f5d8c'/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<line x1="0" y1="0" x2="0" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="60" y1="0" x2="60" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="120" y1="0" x2="120" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="180" y1="0" x2="180" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="240" y1="0" x2="240" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="300" y1="0" x2="300" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="360" y1="0" x2="360" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="420" y1="0" x2="420" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="480" y1="0" x2="480" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="540" y1="0" x2="540" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="600" y1="0" x2="600" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="660" y1="0" x2="660" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="720" y1="0" x2="720" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="780" y1="0" x2="780" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="840" y1="0" x2="840" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="900" y1="0" x2="900" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="960" y1="0" x2="960" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="1020" y1="0" x2="1020" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="1080" y1="0" x2="1080" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="1140" y1="0" x2="1140" y2="630" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="60" x2="1200" y2="60" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="120" x2="1200" y2="120" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="180" x2="1200" y2="180" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="240" x2="1200" y2="240" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="300" x2="1200" y2="300" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="360" x2="1200" y2="360" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="420" x2="1200" y2="420" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="480" x2="1200" y2="480" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="540" x2="1200" y2="540" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="0" y1="600" x2="1200" y2="600" stroke="#ffffff" stroke-opacity="0.05"/>
+<line x1="120" y1="190" x2="330" y2="120" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="120" y1="190" x2="350" y2="300" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="330" y1="120" x2="600" y2="210" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="350" y1="300" x2="600" y2="210" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="600" y1="210" x2="850" y2="130" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="600" y1="210" x2="880" y2="310" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="850" y1="130" x2="1080" y2="220" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="880" y1="310" x2="1080" y2="220" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2"/>
+<circle cx="120" cy="190" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="120" cy="190" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<circle cx="330" cy="120" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="330" cy="120" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<circle cx="350" cy="300" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="350" cy="300" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<circle cx="600" cy="210" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="600" cy="210" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<circle cx="850" cy="130" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="850" cy="130" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<circle cx="880" cy="310" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="880" cy="310" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<circle cx="1080" cy="220" r="9" fill="#bfdbfe" fill-opacity="0.9"/>
+<circle cx="1080" cy="220" r="17" fill="none" stroke="#bfdbfe" stroke-opacity="0.35"/>
+<text x="90" y="430" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="58" fill="#ffffff" text-anchor="start" font-weight="bold">大语言模型原理</text>
+<text x="94" y="482" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" fill="#bfdbfe" text-anchor="start" font-weight="normal">从 Token、Self-Attention 到 GPU 集群</text>
+<text x="96" y="540" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#dbeafe" text-anchor="start" font-weight="normal">神经网络基础  ·  预训练闭环  ·  Transformer  ·  反向传播  ·  并行训练</text>
+<text x="96" y="588" font-family="Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#93c5fd" text-anchor="start" font-weight="normal">九天之遥 · 视频编码 · 无损压缩 · AI Infra</text>
+</svg>
