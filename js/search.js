@@ -1,14 +1,26 @@
-const searchBtn = document.querySelector("#search-btn")
-const searchIpt = document.querySelector("#search-input")
-const searchResult = document.querySelector("#search-result")
-const searchClearBtn = document.querySelector("#search-clear")
+let searchBtn = document.querySelector("#search-btn")
+let searchIpt = document.querySelector("#search-input")
+let searchResult = document.querySelector("#search-result")
+let searchClearBtn = document.querySelector("#search-clear")
 
-const searchMask = document.querySelector("#search-mask")
+let searchMask = document.querySelector("#search-mask")
 
 let searchStatus = 0
+let searchKeydownBound = false
+
+function refreshSearchNodes() {
+  if (searchMask && document.body.contains(searchMask)) return
+  searchBtn = document.querySelector("#search-btn")
+  searchIpt = document.querySelector("#search-input")
+  searchResult = document.querySelector("#search-result")
+  searchClearBtn = document.querySelector("#search-clear")
+  searchMask = document.querySelector("#search-mask")
+  searchStatus = 0
+}
 
 function showSearchDialog() {
-  if (searchStatus) return
+  refreshSearchNodes()
+  if (searchStatus || !searchMask) return
   searchMask.style.display = 'block'
   document.body.style.overflow = 'hidden'
   searchIpt.focus()
@@ -16,7 +28,8 @@ function showSearchDialog() {
 }
 
 function closeSearchDialog() {
-  if (!searchStatus) return
+  refreshSearchNodes()
+  if (!searchStatus || !searchMask) return
   searchMask.style.display = 'None'
   document.body.style.overflow = 'inherit'
   searchIpt.value = ""
@@ -24,18 +37,30 @@ function closeSearchDialog() {
 }
 
 function searchInitialize(url) {
+  // Pjax 换页后 DOM 节点会更新，这里重新绑定引用，避免事件绑到旧节点
+  searchBtn = document.querySelector("#search-btn")
+  searchIpt = document.querySelector("#search-input")
+  searchResult = document.querySelector("#search-result")
+  searchClearBtn = document.querySelector("#search-clear")
+  searchMask = document.querySelector("#search-mask")
+  searchStatus = 0
+  if (!searchBtn || !searchIpt || !searchResult || !searchClearBtn || !searchMask) return
+
   fetch(url).then(res => res.json()).then(res => {
     const inputHandler = debounce(doSearch)
 
     searchBtn.style.display = "flex"
 
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key == "k") {
-        if (searchStatus) closeSearchDialog()
-        else showSearchDialog()
-      }
-      if (e.key == 'Escape') closeSearchDialog()
-    })
+    if (!searchKeydownBound) {
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key == "k") {
+          if (searchStatus) closeSearchDialog()
+          else showSearchDialog()
+        }
+        if (e.key == 'Escape') closeSearchDialog()
+      })
+      searchKeydownBound = true
+    }
 
     searchClearBtn.addEventListener('click', () => {
       searchIpt.value = ""
