@@ -380,6 +380,25 @@
 
       </div>
     </div>
+    <script>
+      (function () {
+        var body = document.querySelector('.post-content__body');
+        if (!body) return;
+        Array.prototype.forEach.call(body.querySelectorAll('p > img[alt]'), function (img) {
+          var alt = (img.getAttribute('alt') || '').trim();
+          if (!alt || alt === 'cover') return;
+          var p = img.parentElement;
+          if (!p || p.children.length !== 1) return;
+          if (p.querySelector('.post-img-caption')) return;
+          var next = p.nextElementSibling;
+          if (next && next.tagName === 'P' && /^\s*(图|表)\s*\d/.test(next.textContent || '')) return;
+          var cap = document.createElement('span');
+          cap.className = 'post-img-caption';
+          cap.textContent = alt;
+          p.appendChild(cap);
+        });
+      })();
+    </script>
     
       <script src='https://unpkg.com/mermaid@latest/dist/mermaid.min.js'></script>
       <script>
@@ -463,7 +482,7 @@
 </div>
   <div class="realated__body">
     
-      <div class="null"><div class="null-item"><div class="null-title"><a href="\2024\07\21\hexo搭建个人博客网站记录\" title="Hexo 搭建个人技术博客：从部署到踩坑记录" rel="bookmark">Hexo 搭建个人技术博客：从部署到踩坑记录</a></div></div><div class="null-item"><div class="null-title"><a href="\2025\08\06\大语言模型原理：从Token到GPU集群\" title="大语言模型原理：从 Token、Self-Attention 到 GPU 集群" rel="bookmark">大语言模型原理：从 Token、Self-Attention 到 GPU 集群</a></div></div></div>
+      <div class="null"><div class="null-item"><div class="null-title"><a href="\2024\07\21\hexo搭建个人博客网站记录\" title="Hexo 搭建个人技术博客：从部署到踩坑记录" rel="bookmark">Hexo 搭建个人技术博客：从部署到踩坑记录</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\07\21\深度解析H-266-帧间编码\" title="深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽" rel="bookmark">深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽</a></div></div></div>
     
   </div>
 </div>

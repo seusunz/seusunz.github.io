@@ -260,6 +260,14 @@
 .related-post {
   margin: 40px 0;
 }
+.post-img-caption {
+  display: block;
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.8125em;
+  color: #666;
+  line-height: 1.5;
+}
 @media screen and (max-width: 760px) {
   .post-inner--toc {
     padding: 0;

@@ -155,7 +155,7 @@
         <div class="post-info">
           
   
-  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a>
+  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a>
 
 
 
@@ -716,6 +716,25 @@ $$\text{pred}_C(i,j) = \big(\alpha \cdot \text{rec}'_L(i,j)\big) \gg k + \beta \
 
       </div>
     </div>
+    <script>
+      (function () {
+        var body = document.querySelector('.post-content__body');
+        if (!body) return;
+        Array.prototype.forEach.call(body.querySelectorAll('p > img[alt]'), function (img) {
+          var alt = (img.getAttribute('alt') || '').trim();
+          if (!alt || alt === 'cover') return;
+          var p = img.parentElement;
+          if (!p || p.children.length !== 1) return;
+          if (p.querySelector('.post-img-caption')) return;
+          var next = p.nextElementSibling;
+          if (next && next.tagName === 'P' && /^\s*(图|表)\s*\d/.test(next.textContent || '')) return;
+          var cap = document.createElement('span');
+          cap.className = 'post-img-caption';
+          cap.textContent = alt;
+          p.appendChild(cap);
+        });
+      })();
+    </script>
     
       <script src='https://unpkg.com/mermaid@latest/dist/mermaid.min.js'></script>
       <script>
@@ -780,7 +799,7 @@ $$\text{pred}_C(i,j) = \big(\alpha \cdot \text{rec}'_L(i,j)\big) \gg k + \beta \
       <div class="related-post">
   <div class="related__head">
   
-  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a>
+  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a>
 
 
 </div>
