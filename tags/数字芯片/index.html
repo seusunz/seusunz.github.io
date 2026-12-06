@@ -381,115 +381,7 @@
     
     
     
-  <!-- hexo injector body_end start --><link rel="stylesheet" data-pjax-keep href="/vendor/aplayer/APlayer.min.css">
-<div id="blog-music-player" data-pjax-keep></div>
-<style data-pjax-keep>
-  .aplayer.aplayer-fixed{z-index:1000;}
-  .aplayer .aplayer-info{border-color:transparent;}
-  #bgm-resume-tip{position:fixed;left:14px;bottom:76px;z-index:1001;
-    padding:8px 12px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;
-    font:12px/1.5 sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);}
-</style>
-<script data-pjax-keep src="/vendor/aplayer/APlayer.min.js" defer></script>
-<script data-pjax-keep>
-window.addEventListener("DOMContentLoaded", function () {
-  if (typeof APlayer === "undefined") return;
-  var el = document.getElementById("blog-music-player");
-  if (!el) return;
-  var KEY = "seusun-bgm-state-v1";
-  function readSaved() {
-    try {
-      var raw = sessionStorage.getItem(KEY);
-      if (!raw) return null;
-      var s = JSON.parse(raw);
-      if (s && typeof s.time === "number" && isFinite(s.time) &&
-          s.updatedAt && Date.now() - s.updatedAt < 86400000) return s;
-    } catch (e) {}
-    return null;
-  }
-  var saved = readSaved();
-  var initVolume = saved && typeof saved.volume === "number" && isFinite(saved.volume)
-    ? saved.volume : 0.5;
-  var ap = new APlayer({
-    container: el,
-    fixed: true,
-    mini: true,
-    autoplay: false,
-    loop: "all",
-    order: "list",
-    volume: initVolume,
-    audio: [{"title":"卡农","artist":"jentlemo（钢琴版）","url":"/music/canon-piano.mp3","cover":"/images/image/bing_09.jpg"}]
-  });
-  var lastSave = 0;
-  function persist(force) {
-    if (!force && Date.now() - lastSave < 1000) return;
-    lastSave = Date.now();
-    try {
-      sessionStorage.setItem(KEY, JSON.stringify({
-        index: ap.list.index,
-        time: isFinite(ap.audio.currentTime) ? ap.audio.currentTime : 0,
-        playing: !ap.audio.paused && !ap.audio.ended,
-        volume: ap.volume(),
-        updatedAt: Date.now()
-      }));
-    } catch (e) {}
-  }
-  var tip = null;
-  var tipTimer = null;
-  function hideTip() {
-    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
-    if (tip && tip.parentNode) tip.parentNode.removeChild(tip);
-    tip = null;
-  }
-  function showTip() {
-    if (tip) return;
-    tip = document.createElement("div");
-    tip.id = "bgm-resume-tip";
-    tip.textContent = "BGM 已暂停，点击这里或左下角按钮继续播放";
-    tip.addEventListener("click", function () { hideTip(); ap.toggle(); });
-    document.body.appendChild(tip);
-    tipTimer = setTimeout(hideTip, 6000);
-  }
-  function resume() {
-    var onPlaying = function () {
-      ap.audio.removeEventListener("playing", onPlaying);
-      hideTip();
-    };
-    ap.audio.addEventListener("playing", onPlaying);
-    ap.play();
-    setTimeout(function () { if (ap.audio.paused) showTip(); }, 1200);
-  }
-  ap.on("timeupdate", function () { persist(false); });
-  ap.on("play", function () { hideTip(); persist(true); });
-  ap.on("pause", function () { persist(true); });
-  ap.on("volumechange", function () { persist(true); });
-  ap.on("listswitch", function () { persist(true); });
-  window.addEventListener("pagehide", function () { persist(true); });
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) persist(true);
-  });
-  window.addEventListener("pageshow", function (e) {
-    if (!e.persisted) return;
-    var s = readSaved();
-    if (s && s.playing && ap.audio.paused) resume();
-  });
-  if (saved) {
-    if (typeof saved.index === "number" && saved.index > 0 &&
-        saved.index < ap.list.audios.length) ap.list.switch(saved.index);
-    ap.volume(initVolume);
-    var seeked = false;
-    function restorePosition() {
-      if (seeked || !ap.audio.duration || !isFinite(ap.audio.duration)) return;
-      seeked = true;
-      ap.seek(Math.min(saved.time, Math.max(ap.audio.duration - 0.5, 0)));
-      if (saved.playing) resume();
-    }
-    ap.audio.addEventListener("loadedmetadata", restorePosition);
-    ap.audio.addEventListener("canplay", restorePosition);
-    if (ap.audio.readyState >= 1) restorePosition();
-  }
-});
-</script><style data-pjax-keep>
+  <!-- hexo injector body_end start --><style data-pjax-keep>
   #pjax-progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:2000;
     background:#e74c3c;opacity:0;transition:width .25s ease,opacity .3s ease;}
 </style>
@@ -665,5 +557,113 @@ window.addEventListener("DOMContentLoaded", function () {
   });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 })();
+</script><link rel="stylesheet" data-pjax-keep href="/vendor/aplayer/APlayer.min.css">
+<div id="blog-music-player" data-pjax-keep></div>
+<style data-pjax-keep>
+  .aplayer.aplayer-fixed{z-index:1000;}
+  .aplayer .aplayer-info{border-color:transparent;}
+  #bgm-resume-tip{position:fixed;left:14px;bottom:76px;z-index:1001;
+    padding:8px 12px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;
+    font:12px/1.5 sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+</style>
+<script data-pjax-keep src="/vendor/aplayer/APlayer.min.js" defer></script>
+<script data-pjax-keep>
+window.addEventListener("DOMContentLoaded", function () {
+  if (typeof APlayer === "undefined") return;
+  var el = document.getElementById("blog-music-player");
+  if (!el) return;
+  var KEY = "seusun-bgm-state-v1";
+  function readSaved() {
+    try {
+      var raw = sessionStorage.getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (s && typeof s.time === "number" && isFinite(s.time) &&
+          s.updatedAt && Date.now() - s.updatedAt < 86400000) return s;
+    } catch (e) {}
+    return null;
+  }
+  var saved = readSaved();
+  var initVolume = saved && typeof saved.volume === "number" && isFinite(saved.volume)
+    ? saved.volume : 0.5;
+  var ap = new APlayer({
+    container: el,
+    fixed: true,
+    mini: true,
+    autoplay: false,
+    loop: "all",
+    order: "list",
+    volume: initVolume,
+    audio: [{"title":"卡农","artist":"jentlemo（钢琴版）","url":"/music/canon-piano.mp3","cover":"/images/image/bing_09.jpg"}]
+  });
+  var lastSave = 0;
+  function persist(force) {
+    if (!force && Date.now() - lastSave < 1000) return;
+    lastSave = Date.now();
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify({
+        index: ap.list.index,
+        time: isFinite(ap.audio.currentTime) ? ap.audio.currentTime : 0,
+        playing: !ap.audio.paused && !ap.audio.ended,
+        volume: ap.volume(),
+        updatedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+  var tip = null;
+  var tipTimer = null;
+  function hideTip() {
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+    if (tip && tip.parentNode) tip.parentNode.removeChild(tip);
+    tip = null;
+  }
+  function showTip() {
+    if (tip) return;
+    tip = document.createElement("div");
+    tip.id = "bgm-resume-tip";
+    tip.textContent = "BGM 已暂停，点击这里或左下角按钮继续播放";
+    tip.addEventListener("click", function () { hideTip(); ap.toggle(); });
+    document.body.appendChild(tip);
+    tipTimer = setTimeout(hideTip, 6000);
+  }
+  function resume() {
+    var onPlaying = function () {
+      ap.audio.removeEventListener("playing", onPlaying);
+      hideTip();
+    };
+    ap.audio.addEventListener("playing", onPlaying);
+    ap.play();
+    setTimeout(function () { if (ap.audio.paused) showTip(); }, 1200);
+  }
+  ap.on("timeupdate", function () { persist(false); });
+  ap.on("play", function () { hideTip(); persist(true); });
+  ap.on("pause", function () { persist(true); });
+  ap.on("volumechange", function () { persist(true); });
+  ap.on("listswitch", function () { persist(true); });
+  window.addEventListener("pagehide", function () { persist(true); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) persist(true);
+  });
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    var s = readSaved();
+    if (s && s.playing && ap.audio.paused) resume();
+  });
+  if (saved) {
+    if (typeof saved.index === "number" && saved.index > 0 &&
+        saved.index < ap.list.audios.length) ap.list.switch(saved.index);
+    ap.volume(initVolume);
+    var seeked = false;
+    function restorePosition() {
+      if (seeked || !ap.audio.duration || !isFinite(ap.audio.duration)) return;
+      seeked = true;
+      ap.seek(Math.min(saved.time, Math.max(ap.audio.duration - 0.5, 0)));
+      if (saved.playing) resume();
+    }
+    ap.audio.addEventListener("loadedmetadata", restorePosition);
+    ap.audio.addEventListener("canplay", restorePosition);
+    if (ap.audio.readyState >= 1) restorePosition();
+  }
+});
 </script><!-- hexo injector body_end end --></body>
 </html>
