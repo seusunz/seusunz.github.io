@@ -137,7 +137,7 @@
               
                 <a class="nav-menu-item" href="/pro">项目开发</a>
               
-                <a class="nav-menu-item" href="/frontier">前沿科技</a>
+                <a class="nav-menu-item" href="/life">生活随笔</a>
               
             
             
@@ -155,7 +155,7 @@
         <div class="post-info">
           
   
-  <a href="/tags/ZSTD/" class="post-tag">#ZSTD</a><a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/FSE/" class="post-tag">#FSE</a><a href="/tags/tANS/" class="post-tag">#tANS</a><a href="/tags/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/" class="post-tag">#数据压缩</a><a href="/tags/%E6%B5%81%E5%BC%8F%E6%8E%A5%E5%8F%A3/" class="post-tag">#流式接口</a>
+  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/ZSTD/" class="post-tag">#ZSTD</a><a href="/tags/FSE/" class="post-tag">#FSE</a><a href="/tags/tANS/" class="post-tag">#tANS</a><a href="/tags/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/" class="post-tag">#数据压缩</a><a href="/tags/%E6%B5%81%E5%BC%8F%E6%8E%A5%E5%8F%A3/" class="post-tag">#流式接口</a>
 
 
 
@@ -248,7 +248,7 @@ $$nbBitsOut = (state + \delta_{nb}) \gg 16 \tag{1}$$
 $$\text{BIT\_addBits}(state,\ nbBitsOut),\qquad state' = T\big[(state \gg nbBitsOut) + \delta_{find}\big] \tag{2}$$
 </div>
 
-<p>式 (1)(2) 的含义：先把 <code>state</code> 的一部分高位比特输出到码流，再用剩余高位查状态表 <code>T</code> 得到下一状态与对应符号。它的概念形式是 ANSI 状态更新 (state’ &#x3D; (state \ll nbBits) + bit - lowBound)，但 <code>-lowBound</code> 已被预计算进表里，硬件只需一次加法、一次移位、一次查表。</p>
+<p>式 (1)(2) 的含义：先把 <code>state</code> 的一部分高位比特输出到码流，再用剩余高位查状态表 <code>T</code> 得到下一状态与对应符号。它的概念形式是 ANSI 状态更新 \(state' = (state \ll nbBits) + bit - lowBound\)，但 <code>-lowBound</code> 已被预计算进表里，硬件只需一次加法、一次移位、一次查表。</p>
 <p><strong>解码状态更新</strong>是逆过程（<code>fse.h:532-537</code>）：</p>
 <div>
 $$state' = newState + \mathrm{BIT\_readBits}(nbBits),\qquad newState = (nextState \ll nbBits) - tableSize \tag{3}$$
@@ -420,7 +420,7 @@ $$symbol = \mathrm{SymbolTable}[state'] \tag{4}$$
 <h2 id="7-常被问到的问题"><a href="#7-常被问到的问题" class="headerlink" title="7. 常被问到的问题"></a>7. 常被问到的问题</h2><p><strong>Q1：ZSTD 的熵编码后端到底做什么？</strong></p>
 <p>两件事：字面量用 Huffman 编码（1X &#x2F; 4X 流），序列的 LL &#x2F; ML &#x2F; OF 三个 code 用 FSE（tANS）状态机编码。后端负责把字面量与序列变成符合 frame &#x2F; block 格式的码流，以及反向恢复；核心是 tANS 状态更新、表逐块自适应和块边界收尾。</p>
 <p><strong>Q2：FSE 的状态更新为什么能只用查表和移位？</strong></p>
-<p>因为 tANS 把 (state - lowBound) 预计算进状态表（<code>deltaNbBits</code> &#x2F; <code>deltaFindState</code>），硬件只需”输出高位 + 查表跳状态”，避开了通用算术编码里的乘法与除法。</p>
+<p>因为 tANS 把 \(state - lowBound\) 预计算进状态表（<code>deltaNbBits</code> &#x2F; <code>deltaFindState</code>），硬件只需”输出高位 + 查表跳状态”，避开了通用算术编码里的乘法与除法。</p>
 <p><strong>Q3：为什么块边界要单独处理？</strong></p>
 <p>因为状态机有记忆，块结束必须 flush；表还可能 repeat 前块。边界处理错了不会立刻暴露，而是后续以码流完全错位的形式出现，定位成本很高。</p>
 <p><strong>Q4：ZSTD 有两条 Huffman 流和三条 FSE 流，硬件要各做一套吗？</strong></p>
@@ -530,13 +530,13 @@ $$symbol = \mathrm{SymbolTable}[state'] \tag{4}$$
       <div class="related-post">
   <div class="related__head">
   
-  <a href="/tags/ZSTD/" class="post-tag">#ZSTD</a><a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/FSE/" class="post-tag">#FSE</a><a href="/tags/tANS/" class="post-tag">#tANS</a><a href="/tags/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/" class="post-tag">#数据压缩</a><a href="/tags/%E6%B5%81%E5%BC%8F%E6%8E%A5%E5%8F%A3/" class="post-tag">#流式接口</a>
+  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/ZSTD/" class="post-tag">#ZSTD</a><a href="/tags/FSE/" class="post-tag">#FSE</a><a href="/tags/tANS/" class="post-tag">#tANS</a><a href="/tags/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/" class="post-tag">#数据压缩</a><a href="/tags/%E6%B5%81%E5%BC%8F%E6%8E%A5%E5%8F%A3/" class="post-tag">#流式接口</a>
 
 
 </div>
   <div class="realated__body">
     
-      <div class="null"><div class="null-item"><div class="null-title"><a href="\2026\11\21\工程实践：基于-Verilator-搭建可自检的验证平台\" title="工程实践：基于 Verilator 搭建"设计可自检"的验证平台" rel="bookmark">工程实践：基于 Verilator 搭建"设计可自检"的验证平台</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\07\21\深度解析H-266-帧间编码\" title="深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽" rel="bookmark">深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\08\14\深度解析H-266-熵编码CABAC\" title="深度解析H.266/VVC 熵编码CABAC：从规范公式到RTL实现" rel="bookmark">深度解析H.266/VVC 熵编码CABAC：从规范公式到RTL实现</a></div></div><div class="null-item"><div class="null-title"><a href="\2026\04\18\项目复盘：ISP-图像增强-IP-的架构设计与优化\" title="项目复盘：ISP 局部色调映射（LTM）IP 的架构设计与优化" rel="bookmark">项目复盘：ISP 局部色调映射（LTM）IP 的架构设计与优化</a></div></div><div class="null-item"><div class="null-title"><a href="\2026\11\19\项目复盘：VVC-ALF-自适应环路滤波-IP-设计实践\" title="项目复盘：VVC ALF 自适应环路滤波 IP 设计实践" rel="bookmark">项目复盘：VVC ALF 自适应环路滤波 IP 设计实践</a></div></div></div>
+      <div class="null"><div class="null-item"><div class="null-title"><a href="\2026\11\21\工程实践：基于-Verilator-搭建可自检的验证平台\" title="工程实践：基于 Verilator 搭建"设计可自检"的验证平台" rel="bookmark">工程实践：基于 Verilator 搭建"设计可自检"的验证平台</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\07\20\深度解析H-266-帧内编码\" title="深度解析H.266/VVC帧内编码：从参考像素到硬件重建环路" rel="bookmark">深度解析H.266/VVC帧内编码：从参考像素到硬件重建环路</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\07\21\深度解析H-266-帧间编码\" title="深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽" rel="bookmark">深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽</a></div></div><div class="null-item"><div class="null-title"><a href="\2026\04\18\项目复盘：ISP-图像增强-IP-的架构设计与优化\" title="项目复盘：ISP 局部色调映射（LTM）IP 的架构设计与优化" rel="bookmark">项目复盘：ISP 局部色调映射（LTM）IP 的架构设计与优化</a></div></div><div class="null-item"><div class="null-title"><a href="\2026\11\19\项目复盘：VVC-ALF-自适应环路滤波-IP-设计实践\" title="项目复盘：VVC ALF 自适应环路滤波 IP 设计实践" rel="bookmark">项目复盘：VVC ALF 自适应环路滤波 IP 设计实践</a></div></div></div>
     
   </div>
 </div>

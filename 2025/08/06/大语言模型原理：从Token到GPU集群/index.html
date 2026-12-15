@@ -137,7 +137,7 @@
               
                 <a class="nav-menu-item" href="/pro">项目开发</a>
               
-                <a class="nav-menu-item" href="/frontier">前沿科技</a>
+                <a class="nav-menu-item" href="/life">生活随笔</a>
               
             
             
@@ -256,7 +256,9 @@
 <p>在 Transformer 出现之前，序列建模的主流方法是 RNN、LSTM 与 GRU。它们必须按时间步顺序处理输入，并行化能力受到严格限制。Transformer 舍弃循环结构，仅依赖注意力机制，使训练并行度提升了一个数量级，并进一步扩展到视觉（ViT）与生命科学（AlphaFold）等领域。</p>
 <hr>
 <h2 id="3-神经网络与文本表示"><a href="#3-神经网络与文本表示" class="headerlink" title="3 神经网络与文本表示"></a>3 神经网络与文本表示</h2><h3 id="3-1-神经元模型与深度网络"><a href="#3-1-神经元模型与深度网络" class="headerlink" title="3.1 神经元模型与深度网络"></a>3.1 神经元模型与深度网络</h3><p>单个神经元执行“乘加 + 激活”运算：</p>
-<p>$$<br>a &#x3D; \sigma(w \cdot x + b) \tag{1}<br>$$</p>
+<div>$$
+a = \sigma(w \cdot x + b) \tag{1}
+$$</div>
 <p>其中 \(w\) 为权重，对输入起放大或缩小作用；\(b\) 为偏置，用于微调；\(\sigma\) 为激活函数，用于引入非线性。</p>
 <p><img src="/images/posts/llm-principle/fig02-network.svg" alt="单层网络、深度网络与全连接"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 2　单层网络、深度网络与全连接结构</p>
@@ -286,7 +288,9 @@
 <li><strong>基于人类反馈的强化学习（RLHF）</strong>：由标注员对多个候选回答排序，以排序数据训练奖励模型（RM），再通过强化学习使生成结果贴合人类偏好。Ouyang 等人完整阐述了该流程在 GPT-3 上的应用 [5]。</li>
 </ol>
 <p>三阶段的目标函数随之演进：</p>
-<p>$$<br>\max P(\text{next token}) ;\longrightarrow; \max P(\text{理想回答}\mid\text{指令}) ;\longrightarrow; \max \mathrm{RM}(\text{回答}) \tag{2}<br>$$</p>
+<div>$$
+\max P(\text{next token}) \;\longrightarrow\; \max P(\text{理想回答}\mid\text{指令}) \;\longrightarrow\; \max \mathrm{RM}(\text{回答}) \tag{2}
+$$</div>
 <h3 id="4-2-next-token-预测过程"><a href="#4-2-next-token-预测过程" class="headerlink" title="4.2 next-token 预测过程"></a>4.2 next-token 预测过程</h3><p>预训练的核心操作是：不断输入前缀，预测下一个 token，比对并修正权重。以下以 <code>I</code> 开头的序列为例说明。</p>
 <p><img src="/images/posts/llm-principle/fig05-nexttoken.svg" alt="next-token 预测与训练闭环"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 5　next-token 预测与训练闭环（\(t_0\) 至 \(t_4\)）</p>
@@ -324,7 +328,9 @@
 </ol>
 <hr>
 <h2 id="5-前向传播：从神经元公式到-GPU-矩阵运算"><a href="#5-前向传播：从神经元公式到-GPU-矩阵运算" class="headerlink" title="5 前向传播：从神经元公式到 GPU 矩阵运算"></a>5 前向传播：从神经元公式到 GPU 矩阵运算</h2><h3 id="5-1-多层感知机与激活函数"><a href="#5-1-多层感知机与激活函数" class="headerlink" title="5.1 多层感知机与激活函数"></a>5.1 多层感知机与激活函数</h3><p>在多层感知机（MLP）中，输入逐层经过各神经元的计算，最后归一化为概率分布，再与期望结果比较得到损失 \(L\)。隐藏层神经元通常执行：</p>
-<p>$$<br>H^{[i]} &#x3D; g!\left(A^{[i]} H^{[i-1]} + b^{[i]}\right) \tag{3}<br>$$</p>
+<div>$$
+H^{[i]} = g\!\left(A^{[i]} H^{[i-1]} + b^{[i]}\right) \tag{3}
+$$</div>
 <p>激活函数用于引入非线性：sigmoid 与 tanh 属于饱和函数，ReLU 及其变体属于非饱和函数；softmax 则将多分类输出转换为取值于 \([0,1]\) 且和为 1 的概率分布。</p>
 <p><img src="/images/posts/llm-principle/fig06-activation.svg" alt="四种常见激活函数"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 6　四种常见激活函数</p>
@@ -360,14 +366,56 @@
 <td>将多分类输出概率化，是 next-token 输出层的标准选择</td>
 </tr>
 </tbody></table>
-<h3 id="5-2-权重下标约定"><a href="#5-2-权重下标约定" class="headerlink" title="5.2 权重下标约定"></a>5.2 权重下标约定</h3><p>记 \(w^{l}<em>{j,k}\) 为第 \(l-1\) 层第 \(j\) 个神经元与第 \(l\) 层第 \(k\) 个神经元之间的连接权重；\(z^{l}</em>{k}\) 为第 \(l\) 层第 \(k\) 个神经元尚未经过激活函数的计算结果；\(b^{l}_{k}\) 为施加于其上的偏置。以输入层为 \(x_1,x_2,x_3\)、第 2 层含三个神经元为例，逐项展开：</p>
-<p>$$<br>\begin{aligned}<br>a^{2}<em>{1} &amp;&#x3D; \sigma(x_1 w^{2}</em>{1,1} + x_2 w^{2}<em>{2,1} + x_3 w^{2}</em>{3,1} + b^{2}<em>{1}) \<br>a^{2}</em>{2} &amp;&#x3D; \sigma(x_1 w^{2}<em>{1,2} + x_2 w^{2}</em>{2,2} + x_3 w^{2}<em>{3,2} + b^{2}</em>{2}) \<br>a^{2}<em>{3} &amp;&#x3D; \sigma(x_1 w^{2}</em>{1,3} + x_2 w^{2}<em>{2,3} + x_3 w^{2}</em>{3,3} + b^{2}_{3})<br>\end{aligned} \tag{4}<br>$$</p>
-<h3 id="5-3-矩阵化表示：一层等价于-GEMM-加逐元素激活"><a href="#5-3-矩阵化表示：一层等价于-GEMM-加逐元素激活" class="headerlink" title="5.3 矩阵化表示：一层等价于 GEMM 加逐元素激活"></a>5.3 矩阵化表示：一层等价于 GEMM 加逐元素激活</h3><p>式 (4) 可写为紧凑的矩阵形式：</p>
-<p>$$<br>z^{L} &#x3D; a^{L-1} W^{L} + b^{L}, \qquad a^{L} &#x3D; \sigma(z^{L}) \tag{5}<br>$$</p>
+<h3 id="5-2-权重下标约定"><a href="#5-2-权重下标约定" class="headerlink" title="5.2 权重下标约定"></a>5.2 权重下标约定</h3><p>为便于与后续的矩阵化表示对照，本节统一约定下标记号。</p>
+<p style="text-align:center;color:#555;font-size:0.9em;">表 4　前向传播中的符号约定</p>
+
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>\(w^{l}_{j,k}\)</td>
+<td>第 \(l-1\) 层第 \(j\) 个神经元与第 \(l\) 层第 \(k\) 个神经元之间的连接权重</td>
+</tr>
+<tr>
+<td>\(b^{l}_{k}\)</td>
+<td>施加于第 \(l\) 层第 \(k\) 个神经元上的偏置</td>
+</tr>
+<tr>
+<td>\(z^{l}_{k}\)</td>
+<td>第 \(l\) 层第 \(k\) 个神经元尚未经过激活函数的线性加权结果</td>
+</tr>
+<tr>
+<td>\(a^{l}_{k}\)</td>
+<td>第 \(l\) 层第 \(k\) 个神经元的激活输出，即 \(a^{l}_{k}=\sigma(z^{l}_{k})\)</td>
+</tr>
+<tr>
+<td>\(n_{l}\)</td>
+<td>第 \(l\) 层的神经元个数</td>
+</tr>
+</tbody></table>
+<p>三者的依赖关系为 \(z^{l}_{k}=\sum_{j=1}^{n_{l-1}} a^{l-1}_{j}w^{l}_{j,k}+b^{l}_{k}\)，\(a^{l}_{k}=\sigma(z^{l}_{k})\)。需要强调的是，\(z\) 与 \(a\) 是两个不同的量：前者是线性部分的结果，后者是引入非线性之后的输出；第 7 节反向传播中的敏感度分量正是对 \(z\) 求导，因此这一区分在推导中至关重要。</p>
+<p>以输入层为 \(x_1,x_2,x_3\)（即 \(n_1=3\)）、第 2 层含三个神经元（\(n_2=3\)）为例，逐项展开：</p>
+<div>$$
+\begin{aligned}
+a^{2}_{1} &amp;= \sigma(x_1 w^{2}_{1,1} + x_2 w^{2}_{2,1} + x_3 w^{2}_{3,1} + b^{2}_{1}) \\
+a^{2}_{2} &amp;= \sigma(x_1 w^{2}_{1,2} + x_2 w^{2}_{2,2} + x_3 w^{2}_{3,2} + b^{2}_{2}) \\
+a^{2}_{3} &amp;= \sigma(x_1 w^{2}_{1,3} + x_2 w^{2}_{2,3} + x_3 w^{2}_{3,3} + b^{2}_{3})
+\end{aligned} \tag{4}
+$$</div>
+<p>式 (4) 中每一行对应第 2 层的一个神经元，每一行都要用到全部三个输入，只是权重下标的第二个分量不同。这一层的权重共有 \(n_1\times n_2=9\) 个、偏置 \(n_2=3\) 个；推广到一般情形，第 \(l\) 层的参数规模为 \(n_{l-1}n_{l}+n_{l}\)。这正是深度网络参数量随层宽按平方增长的来源，也是大模型动辄达到百亿、千亿参数的原因之一。</p>
+<h3 id="5-3-矩阵化表示：一层等价于-GEMM-加逐元素激活"><a href="#5-3-矩阵化表示：一层等价于-GEMM-加逐元素激活" class="headerlink" title="5.3 矩阵化表示：一层等价于 GEMM 加逐元素激活"></a>5.3 矩阵化表示：一层等价于 GEMM 加逐元素激活</h3><p>式 (4) 的三行展开式可以按权重下标的第二个分量自然堆叠为矩阵。将第 \(l\) 层的权重排成 \(n_{l-1}\times n_{l}\) 的矩阵 \(W^{l}\)，即 \(W^{l}\) 的第 \(j\) 行第 \(k\) 列元素为 \(w^{l}_{j,k}\)，则式 (4) 可写为紧凑的矩阵形式：</p>
+<div>$$
+z^{L} = a^{L-1} W^{L} + b^{L}, \qquad a^{L} = \sigma(z^{L}) \tag{5}
+$$</div>
+<p>其中 \(a^{L-1}\) 为 \(1\times n_{L-1}\) 的行向量，\(b^{L}\) 为 \(1\times n_{L}\) 的行向量，广播加法对每个神经元的偏置同时生效。若一次处理 \(B\) 个样本，则 \(a^{L-1}\) 变为 \(B\times n_{L-1}\) 的矩阵，式 (5) 的形式保持不变——这也是训练阶段能够按 batch 并行的前提。</p>
 <p><img src="/images/posts/llm-principle/fig07-matrix.svg" alt="前馈传播的矩阵化表示"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 7　前馈传播的矩阵化表示</p>
 
-<p>这是理解算法与硬件如何对接的关键：神经网络中的“乘加”在 GPU 上对应通用矩阵乘（GEMM），“激活”对应逐元素运算。矩阵乘法中，结果的每个元素仅由前一矩阵的一行与后一矩阵的一列点积得到，各元素之间相互独立，因而天然可以拆分为大量并行子任务再汇总，这构成了 GPU 并行计算的理论基础。</p>
+<p>这是理解算法与硬件如何对接的关键：神经网络中的“乘加”在 GPU 上对应通用矩阵乘（GEMM），“激活”对应逐元素运算。矩阵乘法中，结果的每个元素仅由前一矩阵的一行与后一矩阵的一列点积得到，各元素之间相互独立，因而天然可以拆分为大量并行子任务再汇总，这构成了 GPU 并行计算的理论基础。对一个 batch 的 \(B\) 个样本而言，式 (5) 的一次 GEMM 需要 \(B\,n_{L-1}n_{L}\) 次乘加，这正是第 8 节估算训练算力需求的基本单元。</p>
 <hr>
 <h2 id="6-Transformer：以注意力替代循环"><a href="#6-Transformer：以注意力替代循环" class="headerlink" title="6 Transformer：以注意力替代循环"></a>6 Transformer：以注意力替代循环</h2><h3 id="6-1-Encoder-Decoder-整体架构"><a href="#6-1-Encoder-Decoder-整体架构" class="headerlink" title="6.1 Encoder-Decoder 整体架构"></a>6.1 Encoder-Decoder 整体架构</h3><p>Transformer 通过建模序列中 token 之间的关系来理解上下文，其核心是自注意力机制（self-attention）。该机制能够捕获距离较远元素之间的依赖，不依赖人工标注，并支持并行计算 [1]。</p>
 <p><img src="/images/posts/llm-principle/transformer-vaswani.png" alt="Transformer 模型架构（引自 Vaswani et al., 2017）"></p>
@@ -375,41 +423,62 @@
 
 <p>原论文的基本配置如下：</p>
 <ul>
-<li><strong>编码器（Encoder）</strong>：由 \(N&#x3D;6\) 个相同的层堆叠而成，每层包含两个子层——多头自注意力（MHA）与逐位置前馈网络（FFN）；每个子层之后接残差连接与层归一化（LayerNorm）；模型维度 \(d_{\text{model}}&#x3D;512\)。</li>
+<li><strong>编码器（Encoder）</strong>：由 \(N=6\) 个相同的层堆叠而成，每层包含两个子层——多头自注意力（MHA）与逐位置前馈网络（FFN）；每个子层之后接残差连接与层归一化（LayerNorm）；模型维度 \(d_{\text{model}}=512\)。</li>
 <li><strong>解码器（Decoder）</strong>：同样由 6 层堆叠而成，每层包含三个子层——带掩码的多头自注意力（Masked MHA）、编码器-解码器交叉注意力（Cross-Attention）与 FFN。其中，掩码保证位置 \(i\) 的预测仅依赖于小于 \(i\) 的位置；交叉注意力则以解码器当前层输出作为 Query，以编码器输出作为 Key 与 Value，用于建立源序列与目标序列之间的关联。</li>
 <li><strong>翻译任务示例</strong>：源语言序列经编码器融合位置信息与上下文注意力后，由解码器依目标语言逐位自回归预测。</li>
 </ul>
 <p>需要说明的是，<strong>编码器的 self-attention 可见全部输入，掩码仅出现于解码器的 masked self-attention</strong>。此外，GPT 系列等当代主流 LLM 采用的是仅含解码器（decoder-only）的变体，不含交叉注意力子层；其归一化位置也多由原论文的 Post-LN 改为 Pre-LN，以提升深层网络的训练稳定性 [18]。</p>
 <h3 id="6-2-位置编码"><a href="#6-2-位置编码" class="headerlink" title="6.2 位置编码"></a>6.2 位置编码</h3><p>Transformer 不含递归与卷积结构，必须显式注入序列顺序信息。其做法是将位置编码（positional encoding）与输入嵌入<strong>逐元素相加</strong>，二者维度均为 \(d_{\text{model}}\)。原论文采用正余弦位置编码：</p>
-<p>$$<br>PE_{(pos,2i)} &#x3D; \sin!\left(\frac{pos}{10000^{2i&#x2F;d_{\text{model}}}}\right), \qquad<br>PE_{(pos,2i+1)} &#x3D; \cos!\left(\frac{pos}{10000^{2i&#x2F;d_{\text{model}}}}\right) \tag{6}<br>$$</p>
+<div>$$
+PE_{(pos,2i)} = \sin\!\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right), \qquad
+PE_{(pos,2i+1)} = \cos\!\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right) \tag{6}
+$$</div>
 <p>各维度对应的波长构成从 \(2\pi\) 到 \(10000 \cdot 2\pi\) 的几何级数。对任意固定偏移 \(k\)，\(PE_{pos+k}\) 均可表示为 \(PE_{pos}\) 的线性函数，因此模型易于学习相对位置关系；作者还推测该形式有利于外推到比训练时更长的序列。需注意，位置编码与 token 内容无关，相同位置上的不同 token 获得相同的位置编码。</p>
 <h3 id="6-3-Self-Attention-的计算过程"><a href="#6-3-Self-Attention-的计算过程" class="headerlink" title="6.3 Self-Attention 的计算过程"></a>6.3 Self-Attention 的计算过程</h3><p>自注意力的目标是计算每个 token 与其他所有 token 的关联度，并据此生成当前位置的输出。</p>
 <p><img src="/images/posts/llm-principle/fig09-attention.svg" alt="Self-Attention：从 Q/K/V 到加权求和"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 9　Self-Attention：从 Q/K/V 到加权求和</p>
 
-<p><strong>步骤 1：线性变换。</strong> 输入 \(A&#x3D;[a_1,a_2,a_3,a_4]\)，分别左乘可学习矩阵 \(W_q,W_k,W_v\)：</p>
-<p>$$<br>Q &#x3D; A W_q,\qquad K &#x3D; A W_k,\qquad V &#x3D; A W_v \tag{7}<br>$$</p>
+<p><strong>步骤 1：线性变换。</strong> 输入 \(A=[a_1,a_2,a_3,a_4]\)，分别左乘可学习矩阵 \(W_q,W_k,W_v\)：</p>
+<div>$$
+Q = A W_q,\qquad K = A W_k,\qquad V = A W_v \tag{7}
+$$</div>
 <p>其中 \(Q\)（query）表示当前待查询的 token，\(K\)（key）表示上下文中被比对的 token，\(V\)（value）表示比对后需提取的信息。</p>
 <p><strong>步骤 2：计算注意力分数。</strong> 以 \(a_1\) 为例，将 \(q_1\) 依次与 \(k_1,k_2,k_3,k_4\) 做点积，得到未归一化的关联权重。点积结果的方差随 \(d_k\) 增大而增大，易使 softmax 进入梯度极小的饱和区，故需除以 \(\sqrt{d_k}\) 进行缩放：</p>
-<p>$$<br>\mathrm{score}(Q_i,K_j) &#x3D; \frac{Q_i K_j^{\mathsf{T}}}{\sqrt{d_k}} \tag{8}<br>$$</p>
+<div>$$
+\mathrm{score}(Q_i,K_j) = \frac{Q_i K_j^{\mathsf{T}}}{\sqrt{d_k}} \tag{8}
+$$</div>
 <p><strong>步骤 3：softmax 归一化。</strong></p>
-<p>$$<br>A’_{i,j} &#x3D; \mathrm{softmax}\big(\mathrm{score}(Q_i,K_j)\big) \tag{9}<br>$$</p>
+<div>$$
+A'_{i,j} = \mathrm{softmax}\big(\mathrm{score}(Q_i,K_j)\big) \tag{9}
+$$</div>
 <p><strong>步骤 4：加权求和。</strong> 以注意力权重对 \(V\) 加权求和，得到输出 \(b_i\)：</p>
-<p>$$<br>b_i &#x3D; \sum_j A’_{i,j} V_j \tag{10}<br>$$</p>
+<div>$$
+b_i = \sum_j A'_{i,j} V_j \tag{10}
+$$</div>
 <p>整体可写为：</p>
-<p>$$<br>\mathrm{Attention}(Q,K,V) &#x3D; \mathrm{softmax}!\left(\frac{QK^{\mathsf{T}}}{\sqrt{d_k}}\right) V \tag{11}<br>$$</p>
+<div>$$
+\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^{\mathsf{T}}}{\sqrt{d_k}}\right) V \tag{11}
+$$</div>
 <p>RNN 与 CNN 需按顺序计算 \((a_1)\to b_1\)、\((a_1,a_2)\to b_2\) 等；而 self-attention 在计算 \(b_i\) 时同时考虑全部输入，所有 \(Q\) 可一并计算，由此将序列执行转化为并行执行。</p>
 <h3 id="6-4-多头注意力、掩码、前馈网络与残差连接"><a href="#6-4-多头注意力、掩码、前馈网络与残差连接" class="headerlink" title="6.4 多头注意力、掩码、前馈网络与残差连接"></a>6.4 多头注意力、掩码、前馈网络与残差连接</h3><p><img src="/images/posts/llm-principle/fig10-block.svg" alt="一个 Transformer Block 的内部结构"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 10　Transformer Block 的内部结构</p>
 
 <p><strong>多头注意力</strong>使模型能够同时关注来自不同位置、不同表示子空间的信息：</p>
-<p>$$<br>\mathrm{MultiHead}(Q,K,V) &#x3D; \mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_h), W^{O} \tag{12}<br>$$</p>
-<p>$$<br>\mathrm{head}_i &#x3D; \mathrm{Attention}(QW_i^{Q},, KW_i^{K},, VW_i^{V}) \tag{13}<br>$$</p>
+<div>$$
+\mathrm{MultiHead}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_h)\, W^{O} \tag{12}
+$$</div>
+<div>$$
+\mathrm{head}_i = \mathrm{Attention}(QW_i^{Q},\, KW_i^{K},\, VW_i^{V}) \tag{13}
+$$</div>
 <p><strong>掩码自注意力</strong>在解码器中遮挡未来位置，以保证自回归性，即位置 \(i\) 的预测不能利用 \(i\) 之后的信息。</p>
 <p><strong>前馈网络（FFN）</strong>由两层线性变换夹一个 ReLU 构成；同一层内不同位置共享参数，不同层使用不同参数：</p>
-<p>$$<br>\mathrm{FFN}(x) &#x3D; \max(0,, xW_1 + b_1),W_2 + b_2 \tag{14}<br>$$</p>
+<div>$$
+\mathrm{FFN}(x) = \max(0,\, xW_1 + b_1)\,W_2 + b_2 \tag{14}
+$$</div>
 <p><strong>残差连接与层归一化</strong>：每个子层的输出为</p>
-<p>$$<br>\mathrm{LayerNorm}\big(x + \mathrm{Sublayer}(x)\big) \tag{15}<br>$$</p>
+<div>$$
+\mathrm{LayerNorm}\big(x + \mathrm{Sublayer}(x)\big) \tag{15}
+$$</div>
 <p>Add 操作将本层输入与输出按位置相加（二者维度相同），其作用是将前一层的信息直接传递至后续层，避免逐层处理造成的信息损失，同时在反向传播中抑制梯度消失。</p>
 <hr>
 <h2 id="7-反向传播：误差到权重的分摊"><a href="#7-反向传播：误差到权重的分摊" class="headerlink" title="7 反向传播：误差到权重的分摊"></a>7 反向传播：误差到权重的分摊</h2><h3 id="7-1-敏感度分量"><a href="#7-1-敏感度分量" class="headerlink" title="7.1 敏感度分量"></a>7.1 敏感度分量</h3><p>反向传播（Back Propagation）以各层权重为变量计算损失函数的梯度，其目标是找到一组权重，使训练集中每个输入产生的输出都与目标紧密匹配 [6]。</p>
@@ -425,28 +494,47 @@
 <li>计算梯度并更新权重；</li>
 <li>检查停止条件，若未满足则返回步骤 2。</li>
 </ol>
-<p>将第 3 层及其之后的各层视为一个整体（记为 current box），其输入为 \(c_1,\ldots,c_6\)，输出误差为 \(e &#x3D; E(c_1,\ldots,c_6)\)。每个输入对应一个敏感度分量 \(\delta_{c_i}\)。若 \(c_4,c_6\) 发生微小变化，则对误差的影响为：</p>
-<p>$$<br>\Delta e &#x3D; \delta_{c_4}\Delta c_4 + \delta_{c_6}\Delta c_6 \tag{16}<br>$$</p>
-<h3 id="7-2-链式法则的两种基本情形"><a href="#7-2-链式法则的两种基本情形" class="headerlink" title="7.2 链式法则的两种基本情形"></a>7.2 链式法则的两种基本情形</h3><p><strong>情形一</strong>：\(z&#x3D;h(y),\ y&#x3D;g(x)\)，则</p>
-<p>$$<br>\frac{dz}{dx} &#x3D; \frac{dz}{dy}\cdot\frac{dy}{dx} \tag{17}<br>$$</p>
-<p><strong>情形二</strong>：\(x&#x3D;g(s),\ y&#x3D;h(s),\ z&#x3D;k(x,y)\)，即 \(s\) 同时影响 \(x\) 与 \(y\)，则</p>
-<p>$$<br>\frac{dz}{ds} &#x3D; \frac{dz}{dx}\frac{dx}{ds} + \frac{dz}{dy}\frac{dy}{ds} \tag{18}<br>$$</p>
+<p>将第 3 层及其之后的各层视为一个整体（记为 current box），其输入为 \(c_1,\ldots,c_6\)，输出误差为 \(e = E(c_1,\ldots,c_6)\)。每个输入对应一个敏感度分量 \(\delta_{c_i}\)。若 \(c_4,c_6\) 发生微小变化，则对误差的影响为：</p>
+<div>$$
+\Delta e = \delta_{c_4}\Delta c_4 + \delta_{c_6}\Delta c_6 \tag{16}
+$$</div>
+<h3 id="7-2-链式法则的两种基本情形"><a href="#7-2-链式法则的两种基本情形" class="headerlink" title="7.2 链式法则的两种基本情形"></a>7.2 链式法则的两种基本情形</h3><p><strong>情形一</strong>：\(z=h(y),\ y=g(x)\)，则</p>
+<div>$$
+\frac{dz}{dx} = \frac{dz}{dy}\cdot\frac{dy}{dx} \tag{17}
+$$</div>
+<p><strong>情形二</strong>：\(x=g(s),\ y=h(s),\ z=k(x,y)\)，即 \(s\) 同时影响 \(x\) 与 \(y\)，则</p>
+<div>$$
+\frac{dz}{ds} = \frac{dz}{dx}\frac{dx}{ds} + \frac{dz}{dy}\frac{dy}{ds} \tag{18}
+$$</div>
 <h3 id="7-3-逐层递推"><a href="#7-3-逐层递推" class="headerlink" title="7.3 逐层递推"></a>7.3 逐层递推</h3><p>将视野前移一层（Preceding Box），其输入为 \(p_1,\ldots,p_4\)。当 \(p_1\) 变化 \(\Delta p_1\) 时：</p>
 <ol>
-<li>首先经过激活函数，变化量为 \(\Delta p_1 \cdot A’(p_1)\)；</li>
-<li>再经连接权重影响下一层每个 \(c_i\)，有 \(\Delta c_i &#x3D; \Delta p_1 A’(p_1) w_{1i}\)；</li>
-<li>进入 current box 后按敏感度累加：\(\Delta e &#x3D; \sum_i \Delta c_i \delta_{c_i}\)。</li>
+<li>首先经过激活函数，变化量为 \(\Delta p_1 \cdot A'(p_1)\)；</li>
+<li>再经连接权重影响下一层每个 \(c_i\)，有 \(\Delta c_i = \Delta p_1 A'(p_1) w_{1i}\)；</li>
+<li>进入 current box 后按敏感度累加：\(\Delta e = \sum_i \Delta c_i \delta_{c_i}\)。</li>
 </ol>
 <p>据此，前一层的敏感度可递推为：</p>
-<p>$$<br>\delta_{p_i} &#x3D; A’(p_i)\sum_j w_{ij},\delta_{c_j} \tag{19}<br>$$</p>
+<div>$$
+\delta_{p_i} = A'(p_i)\sum_j w_{ij}\,\delta_{c_j} \tag{19}
+$$</div>
 <p>对权重 \(w_{ij}\) 的偏导为：</p>
-<p>$$<br>\frac{\partial e}{\partial w_{ij}} &#x3D; A(p_i),\delta_{c_j} \tag{20}<br>$$</p>
-<h3 id="7-4-从偏微分到参数更新"><a href="#7-4-从偏微分到参数更新" class="headerlink" title="7.4 从偏微分到参数更新"></a>7.4 从偏微分到参数更新</h3><p>对单个神经元 \(a &#x3D; \mathrm{sigmoid}(x_1w_1+x_2w_2+b)\)，权重对最终损失 \(L\) 的影响可分解为：</p>
-<p>$$<br>\frac{\partial L}{\partial w} &#x3D; \frac{\partial L}{\partial z}\cdot\frac{\partial z}{\partial w} \tag{21}<br>$$</p>
-<p>其中 \(\partial z&#x2F;\partial w_1 &#x3D; x_1\)、\(\partial z&#x2F;\partial w_2 &#x3D; x_2\) 可在前向传播（Forward Pass）中直接获得；\(\partial L&#x2F;\partial z\) 则需向后继续展开（Backward Pass）：</p>
-<p>$$<br>\begin{aligned}<br>\frac{\partial L}{\partial z} &amp;&#x3D; \frac{\partial a}{\partial z}\cdot\frac{\partial L}{\partial a} \<br>&amp;&#x3D; \sigma’(z)\left[w_3\frac{\partial L}{\partial z’} + w_4\frac{\partial L}{\partial z’’}\right]<br>\end{aligned} \tag{22}<br>$$</p>
+<div>$$
+\frac{\partial e}{\partial w_{ij}} = A(p_i)\,\delta_{c_j} \tag{20}
+$$</div>
+<h3 id="7-4-从偏微分到参数更新"><a href="#7-4-从偏微分到参数更新" class="headerlink" title="7.4 从偏微分到参数更新"></a>7.4 从偏微分到参数更新</h3><p>对单个神经元 \(a = \mathrm{sigmoid}(x_1w_1+x_2w_2+b)\)，权重对最终损失 \(L\) 的影响可分解为：</p>
+<div>$$
+\frac{\partial L}{\partial w} = \frac{\partial L}{\partial z}\cdot\frac{\partial z}{\partial w} \tag{21}
+$$</div>
+<p>其中 \(\partial z/\partial w_1 = x_1\)、\(\partial z/\partial w_2 = x_2\) 可在前向传播（Forward Pass）中直接获得；\(\partial L/\partial z\) 则需向后继续展开（Backward Pass）：</p>
+<div>$$
+\begin{aligned}
+\frac{\partial L}{\partial z} &amp;= \frac{\partial a}{\partial z}\cdot\frac{\partial L}{\partial a} \\
+&amp;= \sigma'(z)\left[w_3\frac{\partial L}{\partial z'} + w_4\frac{\partial L}{\partial z''}\right]
+\end{aligned} \tag{22}
+$$</div>
 <p>递归至输出层后，即可得到所有权重相对于 \(L\) 的偏导数。获得梯度后，以梯度下降更新参数：</p>
-<p>$$<br>\theta^{t+1} &#x3D; \theta^{t} - \eta,\nabla L(\theta^{t}) \tag{23}<br>$$</p>
+<div>$$
+\theta^{t+1} = \theta^{t} - \eta\,\nabla L(\theta^{t}) \tag{23}
+$$</div>
 <p>其中 \(\eta\) 为学习率：取值过大可能越过极小值而不收敛，过小则优化缓慢，甚至停滞于局部极小值。AdaGrad [17] 等自适应方法为每个参数设置不同的学习率，使迭代次数越多、步长越小。</p>
 <h3 id="7-5-标准梯度下降与随机梯度下降"><a href="#7-5-标准梯度下降与随机梯度下降" class="headerlink" title="7.5 标准梯度下降与随机梯度下降"></a>7.5 标准梯度下降与随机梯度下降</h3><p>标准（批量）梯度下降在<strong>遍历全部样本并计算完损失函数之后</strong>才更新一次参数，单步更新幅度较大；随机梯度下降（SGD）则<strong>每处理一个样本（或一个小批量）即更新一次</strong>，在损失曲面的等高线上表现为大量小步试探。SGD 带有一定随机性，但其收敛效果有时反而更佳，也更契合大规模数据下的工程约束。</p>
 <hr>
@@ -458,11 +546,11 @@
 <li>梯度下降过程中的中间量；</li>
 <li>模型权重与优化器状态（Adam 的一阶、二阶动量）。</li>
 </ul>
-<p>以参数量为 \(\Psi\) 的模型采用 Adam 与混合精度训练为例，仅模型状态（Model States）一项，每个参数便需保存：FP16 参数（2 B）+ FP16 梯度（2 B）+ FP32 主权重副本（4 B）+ FP32 一阶动量（4 B）+ FP32 二阶动量（4 B），合计 \(16\Psi\) 字节 [10, 11]。若 \(\Psi &#x3D; 7\times 10^{9}\)（7B 模型），仅模型状态即需约 112 GB 显存，尚未计入随批大小与序列长度线性乃至平方增长的激活值。当输入 token、参数量与优化器状态均达到十亿至千亿规模时，单张 GPU 的显存与算力均无法容纳，必须依赖多机多卡集群。</p>
+<p>以参数量为 \(\Psi\) 的模型采用 Adam 与混合精度训练为例，仅模型状态（Model States）一项，每个参数便需保存：FP16 参数（2 B）+ FP16 梯度（2 B）+ FP32 主权重副本（4 B）+ FP32 一阶动量（4 B）+ FP32 二阶动量（4 B），合计 \(16\Psi\) 字节 [10, 11]。若 \(\Psi = 7\times 10^{9}\)（7B 模型），仅模型状态即需约 112 GB 显存，尚未计入随批大小与序列长度线性乃至平方增长的激活值。当输入 token、参数量与优化器状态均达到十亿至千亿规模时，单张 GPU 的显存与算力均无法容纳，必须依赖多机多卡集群。</p>
 <h3 id="8-2-并行策略总览"><a href="#8-2-并行策略总览" class="headerlink" title="8.2 并行策略总览"></a>8.2 并行策略总览</h3><p><img src="/images/posts/llm-principle/fig12-parallel.svg" alt="GPU 集群并行策略总览"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 12　GPU 集群并行策略总览（DP / MP / PP / TP / 3D 并行）</p>
 
-<p style="text-align:center;color:#555;font-size:0.9em;">表 4　主流分布式并行策略对比</p>
+<p style="text-align:center;color:#555;font-size:0.9em;">表 5　主流分布式并行策略对比</p>
 
 <table>
 <thead>
@@ -498,18 +586,23 @@
 <td>每个 worker 承载连续层子集，层内采用 TP、层间采用 PP、整体复制采用 DP，兼顾显存容量与硬件利用率</td>
 </tr>
 </tbody></table>
-<h3 id="8-3-流水线并行：GPipe-与-PipeDream"><a href="#8-3-流水线并行：GPipe-与-PipeDream" class="headerlink" title="8.3 流水线并行：GPipe 与 PipeDream"></a>8.3 流水线并行：GPipe 与 PipeDream</h3><p><strong>GPipe</strong> [7] 将一个批次的前向与反向（\(F_0,B_0\)）拆分为 \(M\) 个微批次（例如 \(F_{0,0}\ldots F_{0,3}\) 与 \(B_{0,3}\ldots B_{0,0}\)），并在整个批次结束后统一同步梯度。在 \(D&#x3D;4\) 台设备、\(M&#x3D;4\) 个微批次的配置下，单轮迭代共包含 \(2(M + D - 1) &#x3D; 14\) 个时间槽，其中每台设备有效计算 \(2M &#x3D; 8\) 个时间槽，至少有 \(2(D-1) &#x3D; 6\) 个时间槽处于空闲等待（即流水线气泡，bubble），气泡占比为 \(6&#x2F;14 \approx 42.9%\)。一般地，GPipe 的气泡比例为 \((D-1)&#x2F;(M+D-1)\)，只有当 \(M \gg D\) 时才能被有效摊薄。</p>
+<h3 id="8-3-流水线并行：GPipe-与-PipeDream"><a href="#8-3-流水线并行：GPipe-与-PipeDream" class="headerlink" title="8.3 流水线并行：GPipe 与 PipeDream"></a>8.3 流水线并行：GPipe 与 PipeDream</h3><p><strong>GPipe</strong> [7] 将一个批次的前向与反向（\(F_0,B_0\)）拆分为 \(M\) 个微批次（例如 \(F_{0,0}\ldots F_{0,3}\) 与 \(B_{0,3}\ldots B_{0,0}\)），并在整个批次结束后统一同步梯度。在 \(D=4\) 台设备、\(M=4\) 个微批次的配置下，单轮迭代共包含 \(2(M + D - 1) = 14\) 个时间槽，其中每台设备有效计算 \(2M = 8\) 个时间槽，至少有 \(2(D-1) = 6\) 个时间槽处于空闲等待（即流水线气泡，bubble），气泡占比为 \(6/14 \approx 42.9\%\)。一般地，GPipe 的气泡比例为 \((D-1)/(M+D-1)\)，只有当 \(M \gg D\) 时才能被有效摊薄。</p>
 <p><strong>PipeDream</strong> [8] 采用 1F1B（One-Forward-One-Backward）异步流水调度，交替执行前向与反向计算，无需等待全部微批次完成后再同步梯度。为避免不同微批次混合使用不同版本的权重，PipeDream 引入两项机制：</p>
 <ul>
 <li><strong>权重暂存（Weight Stashing）</strong>：每个 worker 维护多份权重版本，确保同一微批次的前向与反向使用完全一致的权重版本；</li>
 <li><strong>垂直同步（Vertical Sync）</strong>：激活与梯度携带版本号在相邻 worker 之间传递，使各阶段计算所依赖的版本严格对应。</li>
 </ul>
 <p>其后续改进版本包括 PipeDream-Flush（即常用的同步 1F1B）与 PipeDream-2BW（双缓冲权重版本）。</p>
-<h3 id="8-4-张量并行：层内矩阵切分"><a href="#8-4-张量并行：层内矩阵切分" class="headerlink" title="8.4 张量并行：层内矩阵切分"></a>8.4 张量并行：层内矩阵切分</h3><p>张量并行（Megatron-LM [9]）利用矩阵乘法的分块性质，在单层内部切分参数矩阵。以两层 MLP 为例，第一层为 \(Y&#x3D;\mathrm{GeLU}(X A)\)，第二层为 \(Z&#x3D;(Y B)\)。将 \(A\) 按列切分为 \([A_1, A_2]\)，将 \(B\) 按行切分为 \([B_1; B_2]\)：</p>
-<p>$$<br>[Y_1,Y_2] &#x3D; [\mathrm{GeLU}(X A_1),\ \mathrm{GeLU}(X A_2)] \tag{24}<br>$$</p>
-<p>由于 GeLU 为逐元素非线性函数，\(\mathrm{GeLU}(X[A_1, A_2])\) 可以直接在两张卡上独立计算而无需通信。随后两张卡各自计算 \(Z_1 &#x3D; Y_1 B_1\) 与 \(Z_2 &#x3D; Y_2 B_2\)，再经一次 AllReduce 求和即可得到 \(Z &#x3D; Z_1 + Z_2\)，最后施加 Dropout。</p>
+<h3 id="8-4-张量并行：层内矩阵切分"><a href="#8-4-张量并行：层内矩阵切分" class="headerlink" title="8.4 张量并行：层内矩阵切分"></a>8.4 张量并行：层内矩阵切分</h3><p>张量并行（Megatron-LM [9]）利用矩阵乘法的分块性质，在单层内部切分参数矩阵。以两层 MLP 为例，第一层为 \(Y=\mathrm{GeLU}(X A)\)，第二层为 \(Z=(Y B)\)。将 \(A\) 按列切分为 \([A_1, A_2]\)，将 \(B\) 按行切分为 \([B_1; B_2]\)：</p>
+<div>$$
+[Y_1,Y_2] = [\mathrm{GeLU}(X A_1),\ \mathrm{GeLU}(X A_2)] \tag{24}
+$$</div>
+<p>由于 GeLU 为逐元素非线性函数，\(\mathrm{GeLU}(X[A_1, A_2])\) 可以直接在两张卡上独立计算而无需通信。随后两张卡各自计算 \(Z_1 = Y_1 B_1\) 与 \(Z_2 = Y_2 B_2\)，再经一次 AllReduce 求和即可得到 \(Z = Z_1 + Z_2\)，最后施加 Dropout。</p>
 <p>self-attention 的切分方式与之同理：沿注意力头（head）维度对 \(W^Q, W^K, W^V\) 按列切分，对输出投影矩阵 \(W^O\) 按行切分：</p>
-<p>$$<br>Y_i &#x3D; \mathrm{softmax}!\left(\frac{(X W_i^Q)(X W_i^K)^{\mathsf{T}}}{\sqrt{d_k}}\right)(X W_i^V),\qquad<br>Z &#x3D; \mathrm{Dropout}!\left(\sum_i Y_i W_i^O\right) \tag{25}<br>$$</p>
+<div>$$
+Y_i = \mathrm{softmax}\!\left(\frac{(X W_i^Q)(X W_i^K)^{\mathsf{T}}}{\sqrt{d_k}}\right)(X W_i^V),\qquad
+Z = \mathrm{Dropout}\!\left(\sum_i Y_i W_i^O\right) \tag{25}
+$$</div>
 <p>由此，一个 Transformer 层在前向与反向中各自仅需两次 AllReduce 通信即可完成跨卡协同。</p>
 <h3 id="8-5-显存与计算优化技术"><a href="#8-5-显存与计算优化技术" class="headerlink" title="8.5 显存与计算优化技术"></a>8.5 显存与计算优化技术</h3><p><img src="/images/posts/llm-principle/fig13-memory.svg" alt="显存构成与三种优化手段"></p>
 <p style="text-align:center;color:#777;font-size:0.9em;">图 13　训练显存构成与三类代表性优化手段</p>
@@ -519,7 +612,7 @@
 <li><strong>混合精度训练（Mixed Precision Training）</strong> [11]：前向与反向中的矩阵乘等计算密集型算子采用 FP16&#x2F;BF16 执行，以利用 Tensor Core 的高吞吐并减半激活与梯度显存；同时保留一份 FP32 主权重（master weights）用于参数累加更新，防止小梯度在低精度下发生下溢归零，并配合动态损失缩放（Loss Scaling）将梯度整体平移至 FP16 可表示区间。</li>
 <li><strong>零冗余优化器（ZeRO）</strong> [10]：消除传统数据并行中每张卡重复存储完整模型状态的冗余。其中 <strong>ZeRO-DP</strong> 按三个递进阶段对模型状态做分片（Stage 1 切分优化器状态 \(P_{\text{os}}\)，Stage 2 切分优化器状态与梯度 \(P_{\text{os}+g}\)，Stage 3 进一步切分模型参数 \(P_{\text{os}+g+p}\)）；<strong>ZeRO-R</strong> 则通过分区激活检查点、恒定大小通信缓冲区与显存碎片整理优化剩余运行态显存。其本质是<strong>以集合通信带宽换取显存容量</strong>。</li>
 </ol>
-<h3 id="8-6-训练与推理软件栈"><a href="#8-6-训练与推理软件栈" class="headerlink" title="8.6 训练与推理软件栈"></a>8.6 训练与推理软件栈</h3><p style="text-align:center;color:#555;font-size:0.9em;">表 5　主流大模型训练与推理框架对比</p>
+<h3 id="8-6-训练与推理软件栈"><a href="#8-6-训练与推理软件栈" class="headerlink" title="8.6 训练与推理软件栈"></a>8.6 训练与推理软件栈</h3><p style="text-align:center;color:#555;font-size:0.9em;">表 6　主流大模型训练与推理框架对比</p>
 
 <table>
 <thead>
@@ -574,9 +667,9 @@
 <hr>
 <h2 id="9-结论"><a href="#9-结论" class="headerlink" title="9 结论"></a>9 结论</h2><p>本文从单个神经元的“乘加 + 激活”出发，沿 token 向量化、三阶段训练闭环、前向矩阵化计算、Transformer 自注意力、反向传播链式法则，一直推演到多机多卡 GPU 集群上的 DP&#x2F;PP&#x2F;TP&#x2F;ZeRO 分布式系统。从硬件与系统工程的角度，可以将全文归纳为以下三点认识：</p>
 <ol>
-<li><strong>算法中的线性变换直接映射为硬件上的 GEMM。</strong> \(z^L &#x3D; a^{L-1}W^L + b^L\) 这一矩阵形式不仅决定了 GPU Tensor Core 的主体工作负载，也直接给出了张量并行按行&#x2F;按列切分并配合 AllReduce 的代数依据。</li>
-<li><strong>self-attention 以空间复杂度换取了时间并行度。</strong> \(\mathrm{softmax}(QK^{\mathsf{T}}&#x2F;\sqrt{d_k})V\) 消除了 RNN 跨时间步的串行依赖，使训练阶段所有位置得以并行计算；相应的代价是 \(O(n^2)\) 的注意力矩阵以及推理阶段随序列长度线性增长的 KV Cache，这也直接催生了 FlashAttention、PagedAttention [14] 与 RadixAttention [15] 等系统级优化。</li>
-<li><strong>反向传播的链式法则决定了训练显存的组成结构。</strong> 由于求导公式 \(\partial e &#x2F; \partial w_{ij} &#x3D; A(p_i)\delta_{c_j}\) 依赖前向激活 \(A(p_i)\)，且自适应优化器需维护与参数同规模的动量状态，训练系统必须在“算力、显存容量、通信带宽”三者之间做工程折中——激活重计算是用算力换显存，ZeRO 是用通信换显存，混合精度则是用数值表示位宽换算力与显存。这一折中方法论，与视频编解码硬件设计中在片上 SRAM、片外 DDR 带宽与流水线吞吐之间所做的权衡本质相通。</li>
+<li><strong>算法中的线性变换直接映射为硬件上的 GEMM。</strong> \(z^L = a^{L-1}W^L + b^L\) 这一矩阵形式不仅决定了 GPU Tensor Core 的主体工作负载，也直接给出了张量并行按行&#x2F;按列切分并配合 AllReduce 的代数依据。</li>
+<li><strong>self-attention 以空间复杂度换取了时间并行度。</strong> \(\mathrm{softmax}(QK^{\mathsf{T}}/\sqrt{d_k})V\) 消除了 RNN 跨时间步的串行依赖，使训练阶段所有位置得以并行计算；相应的代价是 \(O(n^2)\) 的注意力矩阵以及推理阶段随序列长度线性增长的 KV Cache，这也直接催生了 FlashAttention、PagedAttention [14] 与 RadixAttention [15] 等系统级优化。</li>
+<li><strong>反向传播的链式法则决定了训练显存的组成结构。</strong> 由于求导公式 \(\partial e / \partial w_{ij} = A(p_i)\delta_{c_j}\) 依赖前向激活 \(A(p_i)\)，且自适应优化器需维护与参数同规模的动量状态，训练系统必须在“算力、显存容量、通信带宽”三者之间做工程折中——激活重计算是用算力换显存，ZeRO 是用通信换显存，混合精度则是用数值表示位宽换算力与显存。这一折中方法论，与视频编解码硬件设计中在片上 SRAM、片外 DDR 带宽与流水线吞吐之间所做的权衡本质相通。</li>
 </ol>
 <hr>
 <h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><p>[1] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[C]&#x2F;&#x2F;Advances in Neural Information Processing Systems (NeurIPS), 2017, 30: 5998-6008.</p>
@@ -702,7 +795,7 @@
 </div>
   <div class="realated__body">
     
-      <div class="null"><div class="null-item"><div class="null-title"><a href="\2024\07\21\hexo搭建个人博客网站记录\" title="Hexo 搭建个人技术博客：从部署到踩坑记录" rel="bookmark">Hexo 搭建个人技术博客：从部署到踩坑记录</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\07\21\深度解析H-266-帧间编码\" title="深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽" rel="bookmark">深度解析H.266/VVC帧间编码：从 MV 预测到运动补偿与带宽</a></div></div></div>
+      <div class="null"><div class="null-item"><div class="null-title"><a href="\2024\07\21\hexo搭建个人博客网站记录\" title="Hexo 搭建个人技术博客：从部署到踩坑记录" rel="bookmark">Hexo 搭建个人技术博客：从部署到踩坑记录</a></div></div><div class="null-item"><div class="null-title"><a href="\2024\07\20\深度解析H-266-帧内编码\" title="深度解析H.266/VVC帧内编码：从参考像素到硬件重建环路" rel="bookmark">深度解析H.266/VVC帧内编码：从参考像素到硬件重建环路</a></div></div></div>
     
   </div>
 </div>

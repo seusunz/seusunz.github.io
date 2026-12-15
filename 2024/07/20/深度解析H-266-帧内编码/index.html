@@ -137,7 +137,7 @@
               
                 <a class="nav-menu-item" href="/pro">项目开发</a>
               
-                <a class="nav-menu-item" href="/frontier">前沿科技</a>
+                <a class="nav-menu-item" href="/life">生活随笔</a>
               
             
             
@@ -155,7 +155,7 @@
         <div class="post-info">
           
   
-  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a>
+  <a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a><a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a>
 
 
 
@@ -330,9 +330,9 @@
 <h2 id="2-预测值生成"><a href="#2-预测值生成" class="headerlink" title="2. 预测值生成"></a>2. 预测值生成</h2><h3 id="2-1-Planar（模式-0）"><a href="#2-1-Planar（模式-0）" class="headerlink" title="2.1 Planar（模式 0）"></a>2.1 Planar（模式 0）</h3><p>Planar 是水平、垂直两个线性插值的平均，适合缓慢渐变的区域：</p>
 <div>
 $$\begin{aligned}
-P_V(x,y) &= (H-1-y)\cdot R(x,-1) + (y+1)\cdot R(-1,H)\\
-P_H(x,y) &= (W-1-x)\cdot R(-1,y) + (x+1)\cdot R(W,-1)\\
-P(x,y) &= \big( P_V \cdot W + P_H \cdot H + W\cdot H \big) \gg (\log_2 W + \log_2 H + 1)
+P_V(x,y) &amp;= (H-1-y)\cdot R(x,-1) + (y+1)\cdot R(-1,H)\\
+P_H(x,y) &amp;= (W-1-x)\cdot R(-1,y) + (x+1)\cdot R(W,-1)\\
+P(x,y) &amp;= \big( P_V \cdot W + P_H \cdot H + W\cdot H \big) \gg (\log_2 W + \log_2 H + 1)
 \end{aligned}\tag{1}$$
 </div>
 
@@ -464,9 +464,9 @@ P(x,y) &= \big( P_V \cdot W + P_H \cdot H + W\cdot H \big) \gg (\log_2 W + \log_
 <p>对 Planar 和 DC（<code>IntraPrediction.cpp:244-265</code>）：</p>
 <div>
 $$\begin{aligned}
-\text{scale} &= (\log_2 W + \log_2 H - 2) \gg 2\\
-w_T(y) &= 32 \gg \big((y \ll 1) \gg \text{scale}\big),\qquad w_L(x) = 32 \gg \big((x \ll 1) \gg \text{scale}\big)\\
-P'(x,y) &= P(x,y) + \Big( w_L\,\big(R(-1,y)-P\big) + w_T\,\big(R(x,-1)-P\big) + 32 \Big) \gg 6
+\text{scale} &amp;= (\log_2 W + \log_2 H - 2) \gg 2\\
+w_T(y) &amp;= 32 \gg \big((y \ll 1) \gg \text{scale}\big),\qquad w_L(x) = 32 \gg \big((x \ll 1) \gg \text{scale}\big)\\
+P'(x,y) &amp;= P(x,y) + \Big( w_L\,\big(R(-1,y)-P\big) + w_T\,\big(R(x,-1)-P\big) + 32 \Big) \gg 6
 \end{aligned}\tag{2}$$
 </div>
 
@@ -799,7 +799,7 @@ $$\text{pred}_C(i,j) = \big(\alpha \cdot \text{rec}'_L(i,j)\big) \gg k + \beta \
       <div class="related-post">
   <div class="related__head">
   
-  <a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a><a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a>
+  <a href="/tags/VVC/" class="post-tag">#VVC</a><a href="/tags/%E5%B8%A7%E5%86%85%E9%A2%84%E6%B5%8B/" class="post-tag">#帧内预测</a><a href="/tags/%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81/" class="post-tag">#视频编码</a><a href="/tags/%E6%95%B0%E5%AD%97%E8%8A%AF%E7%89%87/" class="post-tag">#数字芯片</a>
 
 
 </div>
